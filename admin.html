@@ -813,11 +813,17 @@
                 .replace(/\b\w/g, l => l.toUpperCase());
         }
 
-        function ehValorNumericoPuro(val) {
-            if (typeof val === 'number') return !isNaN(val);
-            if (typeof val !== 'string') return false;
-            const trimmed = val.trim();
-            return trimmed !== '' && /^-?\d+([.,]\d+)?$/.test(trimmed);
+        function normalizarObjetoBloco(bloco) {
+            if (!bloco) return null;
+            if (typeof bloco === 'string') {
+                try {
+                    const parsed = JSON.parse(bloco);
+                    return typeof parsed === 'object' ? parsed : null;
+                } catch {
+                    return null;
+                }
+            }
+            return typeof bloco === 'object' ? bloco : null;
         }
 
         function obterTodosRelatoriosMinistros() {
@@ -827,15 +833,18 @@
                     lista.push({ ...rm, contaNome: u.nomeIgreja, contaEmail: u.email });
                 });
             });
+            console.log('Relatórios de Ministros carregados para consolidação:', lista);
             return lista;
         }
 
         function renderizarConsolidadoMinistros() {
             const relatorios = obterTodosRelatoriosMinistros();
-            document.getElementById('badgeConsolidadoMinistrosQtd').innerText = `${relatorios.length} relatório(s) computado(s)`;
+            const badge = document.getElementById('badgeConsolidadoMinistrosQtd');
+            if (badge) badge.innerText = `${relatorios.length} relatório(s) computado(s)`;
 
             const resumoContainer = document.getElementById('resumoDesignacaoMinistros');
             const gridContainer = document.getElementById('gridConsolidadoMinistros');
+            if (!resumoContainer || !gridContainer) return;
 
             if (relatorios.length === 0) {
                 resumoContainer.innerHTML = '';
@@ -846,8 +855,8 @@
             // Contagem por designação/situação no bloco identificacaoCampo
             const contagemDesignacao = {};
             relatorios.forEach(rm => {
-                const info = rm.identificacaoCampo || {};
-                const tipo = info.designacao || info.situacao || info.categoria || info.relacao_presbiterio || 'Não especificado';
+                const info = normalizarObjetoBloco(rm.identificacaoCampo) || normalizarObjetoBloco(rm.dados) || {};
+                const tipo = info.designacao || info.situacao || info.categoria || info.relacao_presbiterio || info.cargo || 'Ministro (Geral)';
                 contagemDesignacao[tipo] = (contagemDesignacao[tipo] || 0) + 1;
             });
 
@@ -858,6 +867,83 @@
                 </div>
             `).join('');
 
+            const blocos = [
+                { key: 'liderancaPastoral', titulo: '1. Liderança Pastoral', cor: 'text-church-800' },
+                { key: 'nutricaoEspiritual', titulo: '2. Nutrição Espiritual (Pregações, Estudos & Sacramentos)', cor: 'text-emerald-800' },
+                { key: 'assistenciaPastoral', titulo: '3. Assistência Pastoral (Visitação, Aconselhamento & Ofícios)', cor: 'text-sky-800' },
+                { key: 'protecaoPastoral', titulo: '4. Proteção Pastoral & Disciplina', cor: 'text-amber-800' }
+            ];
+
+            // Campos textuais que nunca devem ser somados como número
+            const ignorarChaves = ['observacoes', 'obs', 'comentario', 'comentarios', 'descricao', 'nome', 'email', 'telefone', 'data', 'ano', 'cpf'];
+
+            gridContainer.innerHTML = blocos.map(bloco => {
+                const somas = {};
+                const contagemSim = {};
+                const ordemChaves = [];
+
+                relatorios.forEach(rm => {
+                    const dadosBloco = normalizarObjetoBloco(rm[bloco.key]) || normalizarObjetoBloco(rm.dados?.[bloco.key]);
+                    if (!dadosBloco) return;
+
+                    Object.entries(dadosBloco).forEach(([chave, valor]) => {
+                        if (valor === '' || valor === null || valor === undefined) return;
+                        if (ignorarChaves.some(ig => chave.toLowerCase().includes(ig))) return;
+
+                        const strVal = String(valor).trim();
+
+                        // 1. Verifica número puro ou número acompanhado de unidade (ex: "12" ou "12 vezes")
+                        const matchNum = strVal.match(/^-?\d+([.,]\d+)?$/);
+                        if (typeof valor === 'number' || matchNum) {
+                            if (!ordemChaves.includes(chave)) ordemChaves.push(chave);
+                            const num = typeof valor === 'number' ? valor : parseFloat(strVal.replace(',', '.'));
+                            somas[chave] = (somas[chave] || 0) + (isNaN(num) ? 0 : num);
+                            return;
+                        }
+
+                        // 2. Verifica respostas booleanas ou Sim/Não
+                        if (typeof valor === 'boolean' || ['sim', 'não', 'nao', 'true', 'false'].includes(strVal.toLowerCase())) {
+                            if (!ordemChaves.includes(chave)) ordemChaves.push(chave);
+                            const ehSim = valor === true || ['sim', 'true'].includes(strVal.toLowerCase());
+                            if (ehSim) {
+                                contagemSim[chave] = (contagemSim[chave] || 0) + 1;
+                            } else if (!(chave in contagemSim)) {
+                                contagemSim[chave] = 0;
+                            }
+                        }
+                    });
+                });
+
+                const linhasHtml = ordemChaves.map(chave => {
+                    const label = formatarNomeCampoLegivel(chave);
+                    if (chave in somas) {
+                        return `
+                            <div class="py-2 flex justify-between items-center gap-3">
+                                <dt class="text-slate-600">${label}</dt>
+                                <dd class="font-bold text-slate-900">${somas[chave].toLocaleString('pt-BR')}</dd>
+                            </div>
+                        `;
+                    }
+                    return `
+                        <div class="py-2 flex justify-between items-center gap-3">
+                            <dt class="text-slate-600">${label}</dt>
+                            <dd class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">
+                                ${contagemSim[chave]} de ${relatorios.length} (Sim)
+                            </dd>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="border border-slate-200 rounded-lg p-4 bg-slate-50/50">
+                        <h3 class="text-sm font-bold ${bloco.cor} uppercase tracking-wider mb-3">${bloco.titulo}</h3>
+                        <dl class="divide-y divide-slate-200 text-sm">
+                            ${linhasHtml || '<p class="text-xs text-slate-400 italic py-2">Sem indicadores quantitativos registrados neste bloco.</p>'}
+                        </dl>
+                    </div>
+                `;
+            }).join('');
+        }
             // Consolidação automática de todos os campos numéricos e respostas Sim/Não por bloco ministerial
             const blocos = [
                 { key: 'liderancaPastoral', titulo: '1. Liderança Pastoral', cor: 'text-church-800' },
