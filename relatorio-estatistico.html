@@ -1010,3 +1010,162 @@
             });
 
             document.getElementById('tot_nc_dem_m').value = ncDemM;
+            document.getElementById('tot_nc_dem_m').value = ncDemM;
+            document.getElementById('tot_nc_dem_f').value = ncDemF;
+            document.getElementById('tot_nc_dem_t').value = ncDemM + ncDemF;
+
+            // Rol Separado Não Comungantes
+            const rolSepNcM = parseInt(document.getElementById('rol_sep_nc_m').value) || 0;
+            const rolSepNcF = parseInt(document.getElementById('rol_sep_nc_f').value) || 0;
+            document.getElementById('rol_sep_nc_t').value = rolSepNcM + rolSepNcF;
+
+            // Não Comungantes Ano Anterior
+            const ncAntM = parseInt(document.getElementById('nc_ant_m').value) || 0;
+            const ncAntF = parseInt(document.getElementById('nc_ant_f').value) || 0;
+            document.getElementById('nc_ant_t').value = ncAntM + ncAntF;
+        }
+
+        // ================= INTEGRAÇÃO COM O BANCO DE DADOS (API) =================
+        function coletarDadosFormulario() {
+            const form = document.getElementById('churchReportForm');
+            const formData = new FormData(form);
+            const dados = {};
+
+            formData.forEach((valor, chave) => {
+                dados[chave] = valor;
+            });
+
+            return dados;
+        }
+
+        function preencherFormulario(dados) {
+            if (!dados || typeof dados !== 'object') return;
+            const form = document.getElementById('churchReportForm');
+
+            Object.entries(dados).forEach(([chave, valor]) => {
+                const campo = form.elements[chave];
+                if (campo && valor !== null && valor !== undefined) {
+                    campo.value = valor;
+                }
+            });
+
+            calcMembros();
+            calcFinanceiro(4);
+            calcFinanceiro(5);
+        }
+
+        async function carregarDadosDoBanco() {
+            if (!token) return;
+            try {
+                const response = await fetch(`${API_URL}/relatorios/meu`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.status === 401 || response.status === 403) {
+                    fazerLogout();
+                    return;
+                }
+
+                if (!response.ok) return;
+
+                const resultado = await response.json();
+                const dadosSalvos = resultado?.dados || resultado?.relatorio?.dados || resultado;
+                preencherFormulario(dadosSalvos);
+            } catch (error) {
+                console.error('Erro ao carregar relatório salvo:', error);
+            }
+        }
+
+        async function salvarRelatorioNoBanco(finalizado = false) {
+            if (!token) {
+                redirecionarParaLogin();
+                return;
+            }
+
+            const dados = coletarDadosFormulario();
+
+            try {
+                const response = await fetch(`${API_URL}/relatorios`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        ano: new Date().getFullYear(),
+                        finalizado,
+                        dados
+                    })
+                });
+
+                if (response.status === 401 || response.status === 403) {
+                    fazerLogout();
+                    return;
+                }
+
+                const resultado = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    throw new Error(resultado.erro || resultado.message || 'Falha ao salvar o relatório.');
+                }
+
+                showModal(
+                    finalizado ? 'Relatório Finalizado!' : 'Rascunho Salvo!',
+                    finalizado
+                        ? 'Os dados estatísticos e financeiros foram enviados e registrados com sucesso no banco de dados do PRPT.'
+                        : 'As informações preenchidas até o momento foram salvas no banco de dados com segurança.'
+                );
+            } catch (error) {
+                console.error('Erro ao salvar relatório:', error);
+                showModal('Erro ao Salvar', error.message || 'Não foi possível conectar ao servidor. Tente novamente em instantes.');
+            }
+        }
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            await salvarRelatorioNoBanco(true);
+        }
+
+        function resetForm() {
+            if (!confirm('Deseja realmente limpar todos os campos preenchidos neste formulário?')) return;
+            const form = document.getElementById('churchReportForm');
+            form.reset();
+            document.querySelectorAll('.money-input').forEach(inp => inp.value = 'R$ 0,00');
+            calcMembros();
+            calcFinanceiro(4);
+            calcFinanceiro(5);
+            switchTab(1);
+        }
+
+        function fazerLogout() {
+            localStorage.removeItem('token_igreja');
+            localStorage.removeItem('role_igreja');
+            localStorage.removeItem('usuario_igreja');
+            redirecionarParaLogin();
+        }
+
+        // ================= MODAL DE AVISOS =================
+        function showModal(titulo, mensagem) {
+            document.getElementById('modalTitle').textContent = titulo;
+            document.getElementById('modalMessage').textContent = mensagem;
+            document.getElementById('customModal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.add('hidden');
+        }
+    </script>
+
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            .print-title { display: block !important; }
+            .tab-content { display: block !important; break-inside: avoid; margin-bottom: 1.5rem; }
+            body { background: #fff !important; }
+        }
+    </style>
+</body>
+</html>
