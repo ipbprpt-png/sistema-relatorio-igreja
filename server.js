@@ -487,7 +487,180 @@ app.delete('/api/admin/usuario/:id', autenticarToken, exigirPerfil('ADMIN'), asy
     res.status(500).json({ erro: 'Erro ao excluir usuário. Verifique se há registros vinculados.' });
   }
 });
+// ==================== RECUPERAÇÃO E ALTERAÇÃO DE SENHA ====================
+const RESEND_API_KEY = process.env.RESEND_API_KEY;
+const EMAIL_REMETENTE = process.env.EMAIL_REMETENTE || 'PRPT <onboarding@resend.dev>';
 
+// 1. Solicitar código de 6 dígitos por e-mail
+app.post('/api/auth/esqueci-senha', async (req, res) => {
+  try {
+    const email = (req.body.email || '').trim().toLowerCase();
+    if (!email) {
+      return res.status(400).json({ erro: 'Informe o e-mail cadastrado.' });
+    }
+
+    const usuario = await prisma.usuario.findUnique({ where: { email } });
+
+    // Por segurança, mesmo se o e-mail não existir, retornamos resposta genérica ou informamos claramente
+    if (!usuario) {
+      return res.status(404).json({ erro: 'Nenhuma conta encontrada com este e-mail.' });
+    }
+
+    if (!RESEND_API_KEY) {
+      return res.status(500).json({ erro: 'Serviço de e-mail não configurado no servidor (RESEND_API_KEY).' });
+    }
+
+    // Gera código numérico de 6 dígitos e assina em um JWT válido por 15 minutos
+    const codigo = String(Math.floor(100000 + Math.random() * 900000));
+    const resetToken = jwt.sign(
+      { id: usuario.id, email: usuario.email, codigo, tipo: 'RESET_SENHA' },
+      JWT_SECRET,
+      { expiresIn: '15m' }
+    );
+
+    // Envia e-mail via API do Resend
+    const emailRes = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${RESEND_API_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        from: EMAIL_REMETENTE,
+        to: [usuario.email],
+        subject: 'Código de Recuperação de Senha — Presbitério de Ribeirão Preto',
+        html: `
+          <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; border: 1px solid #d1ddd6; border-radius: 12px; overflow: hidden;">
+            <div style="background-color: #083D2B; color: #ffffff; padding: 20px; text-align: center; border-bottom: 3px solid #C98A2B;">
+              <h2 style="margin: 0; font-size: 18px;">Presbitério de Ribeirão Preto (PRPT)</h2>
+              <p style="margin: 4px 0 0; font-size: 12px; color: #EBF1ED;">Sistema Estatístico & Conciliar</p>
+            </div>
+            <div style="padding: 24px; color: #2C3A35;">
+              <p style="margin-top: 0;">Olá, <strong>${usuario.nomeIgreja}</strong>.</p>
+              <p style="font-size: 14px; line-height: 1.5;">Recebemos uma solicitação para redefinir a senha de acesso ao portal do PRPT. Utilize o código abaixo (válido por <strong>15 minutos</strong>):</p>
+              <div style="margin: 24px 0; text-align: center;">
+                <span style="display: inline-block; font-size: 28px; font-weight: bold; letter-spacing: 6px; color: #083D2B; background-color: #FDF6EA; border: 2px dashed #C98A2B; padding: 12px 24px; border-radius: 10px;">
+                  ${codigo}
+                </span>
+              </div>
+              <p style="font-size: 12px; color: #64748b;">Se você não solicitou esta alteração, apenas ignore este e-mail.</p>
+            </div>
+          </div>
+        `
+      })
+    });
+
+    if (!emailRes.ok) {
+      const errData = await emailRes.json().catch(() => ({}));
+      console.error('Erro Resend:', errData);
+      return res.status(500).json({ erro: 'Não foi possível enviar o e-mail de recuperação no momento.' });
+    }
+
+    res.json({
+      mensagem: 'Código de verificação enviado para o seu e-mail!',
+      resetToken
+    });
+  } catch (error) {
+    console.error('Erro em /api/auth/esqueci-senha:', error);
+    res.status(500).json({ erro: 'Erro interno ao processar recuperação de senha.' });
+  }
+});
+
+// 2. Validar código e gravar nova senha
+app.post('/api/auth/redefinir-senha', async (req, res) => {
+  try {
+    const { resetToken, codigo, novaSenha } = req.body;
+
+    if (!resetToken || !codigo || !novaSenha) {
+      return res.status(400).json({ erro: 'Preencha o código recebido e a nova senha.' });
+    }
+
+    if (novaSenha.length < 6) {
+      return res.status(400).json({ erro: 'A nova senha deve ter no mínimo 6 caracteres.' });
+    }
+
+    let payload;
+    try {
+      payload = jwt.verify(resetToken, JWT_SECRET);
+    } catch {
+      return res.status(400).json({ erro: 'Código expirado ou inválido. Solicite um novo código.' });
+    }
+
+    if (payload.tipo !== 'RESET_SENHA' || String(payload.codigo) !== String(codigo).trim()) {
+      return res.status(400).json({ erro: 'O código de 6 dígitos informado está incorreto.' });
+    }
+
+    const novaSenhaHash = await bcrypt.hash(novaSenha, 10);
+    await prisma.usuario.update({
+      where: { id: payload.id },
+      data: { senha: novaSenhaHash }
+    });
+
+    res.json({ mensagem: 'Senha redefinida com sucesso! Você já pode entrar com a nova senha.' });
+  } catch (error) {
+    console.error('Erro em /api/auth/redefinir-senha:', error);
+    res.status(500).json({ erro: 'Erro interno ao redefinir a senha.' });
+  }
+});
+
+// 3. Usuário logado altera a própria senha
+app.patch('/api/auth/alterar-senha', autenticarToken, async (req, res) => {
+  try {
+    const { senhaAtual, novaSenha } = req.body;
+
+    if (!senhaAtual || !novaSenha) {
+      return res.status(400).json({ erro: 'Informe a senha atual e a nova senha.' });
+    }
+
+    if (novaSenha.length < 6) {
+      return res.status(400).json({ erro: 'A nova senha deve ter no mínimo 6 caracteres.' });
+    }
+
+    const usuario = await prisma.usuario.findUnique({ where: { id: req.usuario.id } });
+    if (!usuario) {
+      return res.status(404).json({ erro: 'Usuário não encontrado.' });
+    }
+
+    const senhaValida = await bcrypt.compare(senhaAtual, usuario.senha);
+    if (!senhaValida) {
+      return res.status(401).json({ erro: 'A senha atual informada está incorreta.' });
+    }
+
+    const novaSenhaHash = await bcrypt.hash(novaSenha, 10);
+    await prisma.usuario.update({
+      where: { id: usuario.id },
+      data: { senha: novaSenhaHash }
+    });
+
+    res.json({ mensagem: 'Senha alterada com sucesso!' });
+  } catch (error) {
+    console.error('Erro em /api/auth/alterar-senha:', error);
+    res.status(500).json({ erro: 'Erro interno ao alterar a senha.' });
+  }
+});
+
+// 4. Admin redefine a senha provisória de qualquer usuário
+app.patch('/api/admin/usuario/:id/senha', autenticarToken, exigirPerfil('ADMIN'), async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { novaSenha } = req.body;
+
+    if (!novaSenha || novaSenha.length < 6) {
+      return res.status(400).json({ erro: 'A nova senha deve ter no mínimo 6 caracteres.' });
+    }
+
+    const novaSenhaHash = await bcrypt.hash(novaSenha, 10);
+    await prisma.usuario.update({
+      where: { id },
+      data: { senha: novaSenhaHash }
+    });
+
+    res.json({ mensagem: 'Senha redefinida com sucesso!' });
+  } catch (error) {
+    console.error('Erro ao redefinir senha (Admin):', error);
+    res.status(500).json({ erro: 'Erro interno ao redefinir senha.' });
+  }
+});
 app.listen(PORT, () => {
   console.log(`Servidor PRPT rodando na porta ${PORT}`);
 });

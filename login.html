@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acesso ao Sistema — Presbitério de Ribeirão Preto</title>
-    <link rel="icon" type="image/png" href="./img/logo-prpt.jpg">
-    <link rel="apple-touch-icon" href="./img/logo-prpt.jpg">    
+    <link rel="icon" type="image/jpeg" href="./img/logo-prpt.jpg">
+    <link rel="apple-touch-icon" href="./img/logo-prpt.jpg">
     <!-- Fontes Google: Montserrat (Títulos) e Inter (Textos) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,15 +24,15 @@
                     },
                     colors: {
                         prpt: {
-                            forest: '#083D2B',       // Verde-Floresta da cruz e texto
-                            pine: '#0E5A40',         // Verde-Mata para hover e degradês
-                            sage: '#7D9F8B',         // Verde-Sálvia da chama superior
-                            'sage-light': '#EBF1ED', // Fundo suave sálvia
-                            amber: '#C98A2B',        // Âmbar/Ocre da chama inferior
+                            forest: '#083D2B',
+                            pine: '#0E5A40',
+                            sage: '#7D9F8B',
+                            'sage-light': '#EBF1ED',
+                            amber: '#C98A2B',
                             'amber-hover': '#B07620',
-                            'amber-light': '#FDF6EA',// Fundo dourado claro
-                            canvas: '#F6F7F5',       // Branco-Gelo de fundo da logo
-                            ink: '#2C3A35',          // Grafite esverdeado para textos
+                            'amber-light': '#FDF6EA',
+                            canvas: '#F6F7F5',
+                            ink: '#2C3A35',
                         }
                     }
                 }
@@ -117,7 +117,12 @@
                     </div>
 
                     <div>
-                        <label for="loginSenha" class="block text-xs font-semibold text-prpt-forest uppercase tracking-wider mb-1.5">Senha</label>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="loginSenha" class="block text-xs font-semibold text-prpt-forest uppercase tracking-wider">Senha</label>
+                            <button type="button" onclick="abrirModalRecuperacao()" class="text-xs font-semibold text-prpt-amber-hover hover:text-prpt-forest underline transition">
+                                Esqueci minha senha
+                            </button>
+                        </div>
                         <div class="relative">
                             <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-prpt-sage">
                                 <i data-lucide="key-round" class="w-4 h-4"></i>
@@ -171,6 +176,63 @@
         <span class="font-semibold text-prpt-forest">Presbitério de Ribeirão Preto (PRPT)</span> • Secretaria Executiva
     </footer>
 
+    <!-- Modal: Recuperação de Senha por E-mail -->
+    <div id="modalRecuperacao" onclick="if(event.target.id==='modalRecuperacao') fecharModalRecuperacao()" class="hidden fixed inset-0 bg-prpt-forest/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-prpt-sage/40">
+            <div class="px-6 py-4 bg-prpt-forest text-white flex items-center justify-between border-b-2 border-prpt-amber">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="mail-check" class="w-5 h-5 text-prpt-amber"></i>
+                    <h3 class="font-display text-base font-bold">Recuperar Senha por E-mail</h3>
+                </div>
+                <button type="button" onclick="fecharModalRecuperacao()" class="text-prpt-sage hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6">
+                <div id="recAlerta" class="hidden mb-4 p-3 rounded-lg text-xs font-medium border"></div>
+
+                <!-- Etapa 1: Informar E-mail -->
+                <form id="formRecEtapa1" onsubmit="solicitarCodigoRecuperacao(event)" class="space-y-4">
+                    <p class="text-xs text-prpt-ink/80 leading-relaxed">
+                        Digite o e-mail cadastrado da igreja ou ministro. Enviaremos um <strong>código de 6 dígitos</strong> válido por 15 minutos.
+                    </p>
+                    <div>
+                        <label for="recEmail" class="block text-xs font-semibold text-prpt-forest uppercase tracking-wider mb-1">E-mail Cadastrado *</label>
+                        <input type="email" id="recEmail" required placeholder="seuemail@igreja.org.br" class="w-full px-3 py-2.5 text-sm border border-prpt-sage/45 rounded-lg focus:outline-none focus:ring-2 focus:ring-prpt-amber/50 bg-prpt-canvas/40">
+                    </div>
+                    <button type="submit" id="btnEnviarCodigo" class="w-full py-2.5 px-4 bg-prpt-forest hover:bg-prpt-pine text-white font-display font-bold rounded-xl text-sm transition flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4 text-prpt-amber"></i>
+                        <span>Enviar Código de Verificação</span>
+                    </button>
+                </form>
+
+                <!-- Etapa 2: Informar Código e Nova Senha -->
+                <form id="formRecEtapa2" onsubmit="confirmarNovaSenha(event)" class="hidden space-y-4">
+                    <p class="text-xs text-prpt-ink/80 leading-relaxed">
+                        Enviamos o código para <strong id="recEmailConfirmado" class="text-prpt-forest"></strong>. Verifique sua caixa de entrada (ou spam) e defina sua nova senha:
+                    </p>
+                    <div>
+                        <label for="recCodigo" class="block text-xs font-semibold text-prpt-forest uppercase tracking-wider mb-1">Código de 6 Dígitos *</label>
+                        <input type="text" id="recCodigo" required maxlength="6" pattern="\d{6}" placeholder="000000" class="w-full px-3 py-2.5 text-center font-display text-lg font-extrabold tracking-widest border border-prpt-amber rounded-lg focus:outline-none focus:ring-2 focus:ring-prpt-amber/50 bg-prpt-amber-light/40">
+                    </div>
+                    <div>
+                        <label for="recNovaSenha" class="block text-xs font-semibold text-prpt-forest uppercase tracking-wider mb-1">Nova Senha (mínimo 6 caracteres) *</label>
+                        <input type="password" id="recNovaSenha" required minlength="6" placeholder="••••••••" class="w-full px-3 py-2.5 text-sm border border-prpt-sage/45 rounded-lg focus:outline-none focus:ring-2 focus:ring-prpt-amber/50 bg-prpt-canvas/40">
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="voltarEtapa1Recuperacao()" class="px-3.5 py-2.5 bg-prpt-sage-light text-prpt-forest font-semibold rounded-xl text-xs">
+                            Voltar
+                        </button>
+                        <button type="submit" id="btnSalvarNovaSenha" class="flex-1 py-2.5 px-4 bg-prpt-amber hover:bg-prpt-amber-hover text-white font-display font-bold rounded-xl text-sm transition">
+                            Salvar Nova Senha
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal de Bloqueio de Acesso Administrativo -->
     <div id="modalAcessoAdminNegado" class="hidden fixed inset-0 bg-prpt-forest/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-prpt-sage/40 text-center">
@@ -187,8 +249,8 @@
 
     <script>
         const API_URL = 'https://sistema-relatorio-igreja.onrender.com/api';
+        let resetTokenAtual = '';
 
-        // Lê parâmetros da URL (?perfil=admin | ?perfil=ministro | ?perfil=igreja | ?tipo=admin)
         const urlParams = new URLSearchParams(window.location.search);
         const perfilParam = (urlParams.get('perfil') || urlParams.get('tipo') || '').toLowerCase();
         const modoAdminSolicitado = perfilParam === 'admin';
@@ -208,7 +270,6 @@
                 banner.className = 'bg-prpt-forest text-white p-6 text-center border-b-2 border-prpt-amber';
                 titulo.innerText = 'Acesso Administrativo — PRPT';
                 subtitulo.innerText = 'Área restrita à Mesa Administrativa e Secretaria Executiva';
-                // Oculta aba de cadastro público quando o acesso é administrativo
                 tabsContainer.classList.add('hidden');
             } else if (perfilParam === 'ministro') {
                 titulo.innerText = 'Acesso do Pastor / Ministro';
@@ -271,6 +332,109 @@
             document.getElementById('alertaBox').classList.add('hidden');
         }
 
+        // ==================== RECUPERAÇÃO DE SENHA ====================
+        function abrirModalRecuperacao() {
+            const emailLogin = document.getElementById('loginEmail').value.trim();
+            if (emailLogin) document.getElementById('recEmail').value = emailLogin;
+            voltarEtapa1Recuperacao();
+            document.getElementById('modalRecuperacao').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function fecharModalRecuperacao() {
+            document.getElementById('modalRecuperacao').classList.add('hidden');
+        }
+
+        function voltarEtapa1Recuperacao() {
+            document.getElementById('recAlerta').classList.add('hidden');
+            document.getElementById('formRecEtapa1').classList.remove('hidden');
+            document.getElementById('formRecEtapa2').classList.add('hidden');
+        }
+
+        function mostrarAlertaRecuperacao(tipo, msg) {
+            const box = document.getElementById('recAlerta');
+            box.className = 'mb-4 p-3 rounded-lg text-xs font-medium border ' +
+                (tipo === 'erro'
+                    ? 'bg-rose-50 border-rose-200 text-rose-800'
+                    : 'bg-prpt-sage-light border-prpt-sage text-prpt-forest');
+            box.innerText = msg;
+            box.classList.remove('hidden');
+        }
+
+        async function solicitarCodigoRecuperacao(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnEnviarCodigo');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>Enviando e-mail...</span>';
+            document.getElementById('recAlerta').classList.add('hidden');
+
+            const email = document.getElementById('recEmail').value.trim();
+
+            try {
+                const res = await fetch(`${API_URL}/auth/esqueci-senha`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    mostrarAlertaRecuperacao('erro', data.erro || 'Não foi possível enviar o código.');
+                    return;
+                }
+
+                resetTokenAtual = data.resetToken;
+                document.getElementById('recEmailConfirmado').innerText = email;
+                document.getElementById('formRecEtapa1').classList.add('hidden');
+                document.getElementById('formRecEtapa2').classList.remove('hidden');
+                mostrarAlertaRecuperacao('sucesso', data.mensagem);
+            } catch {
+                mostrarAlertaRecuperacao('erro', 'Erro de conexão com o servidor.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = orig;
+                if (window.lucide) lucide.createIcons();
+            }
+        }
+
+        async function confirmarNovaSenha(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnSalvarNovaSenha');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>Salvando...</span>';
+            document.getElementById('recAlerta').classList.add('hidden');
+
+            const codigo = document.getElementById('recCodigo').value.trim();
+            const novaSenha = document.getElementById('recNovaSenha').value;
+
+            try {
+                const res = await fetch(`${API_URL}/auth/redefinir-senha`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ resetToken: resetTokenAtual, codigo, novaSenha })
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    mostrarAlertaRecuperacao('erro', data.erro || 'Código inválido ou expirado.');
+                    return;
+                }
+
+                document.getElementById('loginEmail').value = document.getElementById('recEmail').value.trim();
+                document.getElementById('loginSenha').value = '';
+                fecharModalRecuperacao();
+                mostrarAlerta('sucesso', data.mensagem);
+            } catch {
+                mostrarAlertaRecuperacao('erro', 'Erro de conexão com o servidor.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = orig;
+            }
+        }
+
+        // ==================== LOGIN & CADASTRO ====================
         function exibirModalAdminNegado() {
             localStorage.removeItem('token_igreja');
             localStorage.removeItem('nome_igreja');
@@ -321,13 +485,11 @@
                     return;
                 }
 
-                // Se entrou pela opção Administrativa, mas a conta não tem perfil ADMIN
                 if (modoAdminSolicitado && data.role !== 'ADMIN') {
                     exibirModalAdminNegado();
                     return;
                 }
 
-                // Salva sessão e direciona conforme o perfil real da conta
                 localStorage.setItem('token_igreja', data.token);
                 localStorage.setItem('nome_igreja', data.nomeIgreja);
                 localStorage.setItem('role_igreja', data.role || 'IGREJA');
@@ -375,7 +537,6 @@
 
                 mostrarAlerta('sucesso', 'Conta criada com sucesso! Fazendo login...');
 
-                // Realiza login automático após o cadastro
                 const loginRes = await fetch(`${API_URL}/auth/login`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
