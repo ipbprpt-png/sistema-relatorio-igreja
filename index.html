@@ -4,20 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Presbitério de Ribeirão Preto — IPB (PRPT)</title>
+    <!-- Fontes Google: Montserrat (Títulos) e Inter (Textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
                     colors: {
-                        church: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            600: '#16a34a',
-                            700: '#15803d',
-                            800: '#166534',
-                            900: '#14532d',
+                        prpt: {
+                            forest: '#083D2B',       // Verde-Floresta da cruz e texto
+                            pine: '#0E5A40',         // Verde-Mata para hover e degradês
+                            sage: '#7D9F8B',         // Verde-Sálvia da chama superior
+                            'sage-light': '#EBF1ED', // Fundo suave sálvia
+                            amber: '#C98A2B',        // Âmbar/Ocre da chama inferior
+                            'amber-hover': '#B07620',
+                            'amber-light': '#FDF6EA',// Fundo dourado claro
+                            canvas: '#F6F7F5',       // Branco-Gelo de fundo da logo
+                            ink: '#2C3A35',          // Grafite esverdeado para textos
                         }
                     }
                 }
@@ -35,37 +46,50 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans flex flex-col min-h-screen">
+<body class="bg-prpt-canvas text-prpt-ink font-sans flex flex-col min-h-screen">
 
     <!-- Navbar Institucional -->
-    <header class="bg-church-900 text-white shadow-md sticky top-0 z-40">
+    <header class="bg-prpt-forest text-white shadow-md sticky top-0 z-40 border-b-2 border-prpt-amber">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <a href="./index.html" class="flex items-center space-x-3">
-                    <div class="bg-emerald-500/20 p-2.5 rounded-xl border border-emerald-400/30">
-                        <i data-lucide="landmark" class="w-7 h-7 text-emerald-400"></i>
+                <a href="./index.html" class="flex items-center space-x-3.5 group">
+                    <!-- Container da Logomarca (exibe logo-prpt.jpg se existir na pasta img, ou ícone institucional como fallback) -->
+                    <div class="bg-prpt-canvas p-1.5 rounded-xl shadow-sm border border-prpt-sage/40 flex items-center justify-center w-12 h-12 shrink-0 overflow-hidden">
+                        <img
+                            src="./img/logo-prpt.jpg"
+                            alt="Logo PRPT"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            class="w-full h-full object-contain"
+                        >
+                        <div style="display: none;" class="w-full h-full items-center justify-center text-prpt-forest">
+                            <i data-lucide="landmark" class="w-6 h-6 text-prpt-forest"></i>
+                        </div>
                     </div>
                     <div>
-                        <span class="text-lg sm:text-xl font-bold tracking-tight block leading-none">Presbitério de Ribeirão Preto</span>
-                        <span class="text-xs text-emerald-200 tracking-wider uppercase">Igreja Presbiteriana do Brasil • Sínodo Oeste de São Paulo</span>
+                        <span class="font-display text-base sm:text-lg font-extrabold tracking-tight block leading-tight text-white group-hover:text-prpt-amber-light transition">
+                            Presbitério de Ribeirão Preto
+                        </span>
+                        <span class="text-[11px] text-prpt-sage tracking-wider uppercase font-medium block mt-0.5">
+                            Igreja Presbiteriana do Brasil • Sínodo Oeste de São Paulo
+                        </span>
                     </div>
                 </a>
 
-                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-emerald-100">
-                    <a href="#diretoria" class="hover:text-white transition">Mesa Administrativa</a>
-                    <button type="button" onclick="abrirModalSociedades()" class="hover:text-white transition flex items-center gap-1.5 cursor-pointer focus:outline-none">
+                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-prpt-sage-light">
+                    <a href="#diretoria" class="hover:text-prpt-amber transition">Mesa Administrativa</a>
+                    <button type="button" onclick="abrirModalSociedades()" class="hover:text-prpt-amber transition flex items-center gap-1.5 cursor-pointer focus:outline-none">
                         <span>Sociedades Internas</span>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-emerald-300"></i>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-prpt-amber"></i>
                     </button>
                 </nav>
 
                 <div class="flex items-center space-x-2.5">
-                    <a href="./login.html?perfil=usuario" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold rounded-lg text-sm transition flex items-center space-x-1.5 shadow-sm">
+                    <a href="./login.html?perfil=usuario" class="px-4 py-2 bg-prpt-amber hover:bg-prpt-amber-hover text-white font-semibold rounded-lg text-sm transition flex items-center space-x-1.5 shadow-sm">
                         <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
                         <span>Portal de Relatórios</span>
                     </a>
-                    <a href="./login.html?perfil=admin" class="px-3.5 py-2 bg-church-800 hover:bg-church-700 text-emerald-100 hover:text-white border border-church-700 font-medium rounded-lg text-sm transition flex items-center space-x-1.5">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                    <a href="./login.html?perfil=admin" class="px-3.5 py-2 bg-prpt-pine hover:bg-prpt-pine/80 text-white border border-prpt-sage/30 font-medium rounded-lg text-sm transition flex items-center space-x-1.5">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-prpt-amber"></i>
                         <span class="hidden sm:inline">Administração</span>
                     </a>
                 </div>
@@ -74,25 +98,29 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="bg-gradient-to-br from-church-900 via-church-800 to-emerald-900 text-white py-16 sm:py-24 border-b border-church-700">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <section class="relative bg-gradient-to-br from-prpt-forest via-prpt-forest to-prpt-pine text-white py-16 sm:py-24 border-b border-prpt-sage/20 overflow-hidden">
+        <!-- Detalhe decorativo sutil de fundo -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#C98A2B 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-7 space-y-6">
-                <div class="inline-flex items-center space-x-2 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full text-xs font-semibold text-emerald-200">
+                <div class="inline-flex items-center space-x-2 bg-prpt-amber/15 border border-prpt-amber/40 px-3.5 py-1.5 rounded-full text-xs font-semibold text-prpt-amber-light">
+                    <span class="w-2 h-2 rounded-full bg-prpt-amber"></span>
                     <span>PRPT • Jurisdição Sínodo Oeste de São Paulo (SOP)</span>
                 </div>
-                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                    Unidade, Ordem e Cooperação para o Avanço do Evangelho
+                <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+                    Unidade, Ordem e Cooperação para o <span class="text-prpt-amber">Avanço do Evangelho</span>
                 </h1>
-                <p class="text-base sm:text-lg text-emerald-100/90 leading-relaxed max-w-2xl">
+                <p class="text-base sm:text-lg text-prpt-sage-light/90 leading-relaxed max-w-2xl">
                     Bem-vindo ao portal oficial do Presbitério de Ribeirão Preto. Espaço dedicado à comunicação institucional, documentação conciliar e coleta integrada dos relatórios anuais das igrejas e ministros.
                 </p>
                 <div class="flex flex-wrap gap-3 pt-2">
-                    <a href="./login.html?perfil=usuario" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl text-sm transition flex items-center space-x-2 shadow-lg">
+                    <a href="./login.html?perfil=usuario" class="px-6 py-3.5 bg-prpt-amber hover:bg-prpt-amber-hover text-white font-bold rounded-xl text-sm transition flex items-center space-x-2 shadow-lg">
                         <i data-lucide="log-in" class="w-4 h-4"></i>
                         <span>Acessar como Igreja ou Ministro</span>
                     </a>
-                    <a href="./login.html?perfil=admin" class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold rounded-xl text-sm transition flex items-center space-x-2">
-                        <i data-lucide="lock" class="w-4 h-4"></i>
+                    <a href="./login.html?perfil=admin" class="px-6 py-3.5 bg-white/10 hover:bg-white/15 text-white border border-prpt-sage/40 font-semibold rounded-xl text-sm transition flex items-center space-x-2">
+                        <i data-lucide="lock" class="w-4 h-4 text-prpt-amber"></i>
                         <span>Acesso Administrativo</span>
                     </a>
                 </div>
@@ -100,11 +128,13 @@
 
             <!-- Mapa Presbiterial -->
             <div class="w-full lg:col-span-5 flex items-center justify-center lg:justify-end">
-                <img
-                    src="./img/banner-prpt.jpg"
-                    alt="Mapa do Presbitério de Ribeirão Preto"
-                    class="w-full max-w-md sm:max-w-lg lg:max-w-xl h-auto object-contain drop-shadow-2xl scale-110"
-                >
+                <div class="p-2.5 rounded-2xl bg-white/5 border border-prpt-sage/25 shadow-2xl backdrop-blur-sm">
+                    <img
+                        src="./img/banner-prpt.jpg"
+                        alt="Mapa do Presbitério de Ribeirão Preto"
+                        class="w-full max-w-md sm:max-w-lg lg:max-w-xl h-auto object-contain rounded-xl"
+                    >
+                </div>
             </div>
         </div>
     </section>
@@ -114,52 +144,73 @@
 
         <!-- Mesa Administrativa -->
         <section id="diretoria">
-            <div class="mb-6">
-                <span class="text-church-700 font-bold text-xs uppercase tracking-wider">Liderança Conciliar</span>
-                <h2 class="text-2xl font-bold text-slate-900">Mesa Administrativa</h2>
+            <div class="mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-prpt-sage/25 pb-4">
+                <div>
+                    <span class="text-prpt-amber font-bold text-xs uppercase tracking-widest">Liderança Conciliar</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-prpt-forest mt-1">Mesa Administrativa</h2>
+                </div>
+                <span class="text-xs text-prpt-ink/70 font-medium">Presbitério de Ribeirão Preto • IPB</span>
             </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-                    <span class="text-xs font-semibold text-church-700 bg-church-50 px-2.5 py-1 rounded-full">Presidente</span>
-                    <h3 class="font-bold text-slate-900 mt-3">Rev. Neysson José de Oliveira</h3>
-                    <p class="text-xs text-slate-500 mt-1">I.P. de Sertãozinho / 16 993844873</p>
+                <div class="bg-white p-6 rounded-xl border border-prpt-sage/30 border-t-4 border-t-prpt-forest shadow-sm hover:shadow-md transition">
+                    <span class="text-xs font-bold text-prpt-forest bg-prpt-sage-light px-3 py-1 rounded-full">Presidente</span>
+                    <h3 class="font-display font-bold text-prpt-forest mt-3.5 text-base">Rev. Neysson José de Oliveira</h3>
+                    <p class="text-xs text-prpt-ink/75 mt-1.5 flex items-center gap-1.5">
+                        <i data-lucide="church" class="w-3.5 h-3.5 text-prpt-sage shrink-0"></i>
+                        <span>I.P. de Sertãozinho • (16) 99384-4873</span>
+                    </p>
                 </div>
-                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-                    <span class="text-xs font-semibold text-church-700 bg-church-50 px-2.5 py-1 rounded-full">Vice-Presidente</span>
-                    <h3 class="font-bold text-slate-900 mt-3">Rev. Romualdo Corrêa de Souza</h3>
-                    <p class="text-xs text-slate-500 mt-1">I.P. Descalvado / 16 991231863</p>
+
+                <div class="bg-white p-6 rounded-xl border border-prpt-sage/30 border-t-4 border-t-prpt-amber shadow-sm hover:shadow-md transition">
+                    <span class="text-xs font-bold text-prpt-amber-hover bg-prpt-amber-light px-3 py-1 rounded-full">Vice-Presidente</span>
+                    <h3 class="font-display font-bold text-prpt-forest mt-3.5 text-base">Rev. Romualdo Corrêa de Souza</h3>
+                    <p class="text-xs text-prpt-ink/75 mt-1.5 flex items-center gap-1.5">
+                        <i data-lucide="church" class="w-3.5 h-3.5 text-prpt-amber shrink-0"></i>
+                        <span>I.P. Descalvado • (16) 99123-1863</span>
+                    </p>
                 </div>
-                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-                    <span class="text-xs font-semibold text-church-700 bg-church-50 px-2.5 py-1 rounded-full">Secretário Executivo</span>
-                    <h3 class="font-bold text-slate-900 mt-3">Rev. Daniézer da Silva</h3>
-                    <p class="text-xs text-slate-500 mt-1">16 992059303</p>
+
+                <div class="bg-white p-6 rounded-xl border border-prpt-sage/30 border-t-4 border-t-prpt-sage shadow-sm hover:shadow-md transition">
+                    <span class="text-xs font-bold text-prpt-forest bg-prpt-sage-light px-3 py-1 rounded-full">Secretário Executivo</span>
+                    <h3 class="font-display font-bold text-prpt-forest mt-3.5 text-base">Rev. Daniézer da Silva</h3>
+                    <p class="text-xs text-prpt-ink/75 mt-1.5 flex items-center gap-1.5">
+                        <i data-lucide="phone" class="w-3.5 h-3.5 text-prpt-sage shrink-0"></i>
+                        <span>(16) 99205-9303</span>
+                    </p>
                 </div>
-                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-                    <span class="text-xs font-semibold text-church-700 bg-church-50 px-2.5 py-1 rounded-full">Tesoureiro</span>
-                    <h3 class="font-bold text-slate-900 mt-3">Rev. Alexandre Gaona</h3>
-                    <p class="text-xs text-slate-500 mt-1">16 996092980</p>
+
+                <div class="bg-white p-6 rounded-xl border border-prpt-sage/30 border-t-4 border-t-prpt-pine shadow-sm hover:shadow-md transition">
+                    <span class="text-xs font-bold text-prpt-pine bg-prpt-sage-light px-3 py-1 rounded-full">Tesoureiro</span>
+                    <h3 class="font-display font-bold text-prpt-forest mt-3.5 text-base">Rev. Alexandre Gaona</h3>
+                    <p class="text-xs text-prpt-ink/75 mt-1.5 flex items-center gap-1.5">
+                        <i data-lucide="phone" class="w-3.5 h-3.5 text-prpt-pine shrink-0"></i>
+                        <span>(16) 99609-2980</span>
+                    </p>
                 </div>
             </div>
         </section>
 
         <!-- Carrossel de Igrejas e Congregações Jurisdicionadas -->
-        <section id="igrejas" class="mt-10 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <section id="igrejas" class="bg-white rounded-2xl border border-prpt-sage/30 shadow-sm p-6 sm:p-8">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
-                    <div class="flex items-center gap-2 text-church-800">
-                        <i data-lucide="map-pin" class="w-5 h-5 text-emerald-600"></i>
-                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">Igrejas e Congregações Jurisdicionadas</h3>
+                    <div class="flex items-center gap-2 text-prpt-forest">
+                        <div class="p-1.5 rounded-lg bg-prpt-amber-light text-prpt-amber">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-prpt-forest">Igrejas e Congregações Jurisdicionadas</h3>
                     </div>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                    <p class="text-xs sm:text-sm text-prpt-ink/75 mt-1.5">
                         Conheça as igrejas locais e campos missionários que compõem o Presbitério de Ribeirão Preto e acompanhe suas redes sociais.
                     </p>
                 </div>
 
                 <div class="flex items-center gap-2 self-end sm:self-auto">
-                    <button type="button" onclick="moverCarrosselIgrejas(-1)" aria-label="Anterior" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-church-50 hover:border-church-300 text-slate-700 hover:text-church-800 transition shadow-sm">
+                    <button type="button" onclick="moverCarrosselIgrejas(-1)" aria-label="Anterior" class="p-2.5 rounded-xl border border-prpt-sage/40 bg-prpt-canvas hover:bg-prpt-amber-light hover:border-prpt-amber text-prpt-forest hover:text-prpt-amber-hover transition shadow-sm">
                         <i data-lucide="chevron-left" class="w-5 h-5"></i>
                     </button>
-                    <button type="button" onclick="moverCarrosselIgrejas(1)" aria-label="Próximo" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-church-50 hover:border-church-300 text-slate-700 hover:text-church-800 transition shadow-sm">
+                    <button type="button" onclick="moverCarrosselIgrejas(1)" aria-label="Próximo" class="p-2.5 rounded-xl border border-prpt-sage/40 bg-prpt-canvas hover:bg-prpt-amber-light hover:border-prpt-amber text-prpt-forest hover:text-prpt-amber-hover transition shadow-sm">
                         <i data-lucide="chevron-right" class="w-5 h-5"></i>
                     </button>
                 </div>
@@ -172,45 +223,45 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-sm">
+    <footer class="bg-prpt-forest text-prpt-sage-light py-8 border-t-2 border-prpt-amber text-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-                <p class="text-white font-semibold">Presbitério de Ribeirão Preto (PRPT)</p>
-                <p class="text-xs">Igreja Presbiteriana do Brasil — Sínodo Oeste de São Paulo</p>
+                <p class="font-display text-white font-bold">Presbitério de Ribeirão Preto (PRPT)</p>
+                <p class="text-xs text-prpt-sage mt-0.5">Igreja Presbiteriana do Brasil — Sínodo Oeste de São Paulo</p>
             </div>
-            <div class="flex items-center space-x-4 text-xs">
-                <a href="./login.html?perfil=usuario" class="hover:text-white transition">Portal de Relatórios</a>
-                <span>•</span>
-                <a href="./login.html?perfil=admin" class="hover:text-white transition">Administração</a>
+            <div class="flex items-center space-x-4 text-xs font-medium">
+                <a href="./login.html?perfil=usuario" class="hover:text-prpt-amber transition">Portal de Relatórios</a>
+                <span class="text-prpt-sage/50">•</span>
+                <a href="./login.html?perfil=admin" class="hover:text-prpt-amber transition">Administração</a>
             </div>
         </div>
     </footer>
 
     <!-- Modal / Pop-up: Sociedades Internas -->
-    <div id="modalSociedades" onclick="fecharModalSociedadesFora(event)" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="px-6 py-4 bg-church-900 text-white flex items-center justify-between">
+    <div id="modalSociedades" onclick="fecharModalSociedadesFora(event)" class="hidden fixed inset-0 bg-prpt-forest/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-prpt-sage/40 overflow-hidden">
+            <div class="px-6 py-4 bg-prpt-forest text-white flex items-center justify-between border-b-2 border-prpt-amber">
                 <div class="flex items-center gap-3">
-                    <div class="p-2 bg-emerald-800/80 rounded-lg border border-emerald-600/40">
-                        <i data-lucide="users" class="w-5 h-5 text-emerald-400"></i>
+                    <div class="p-2 bg-prpt-pine rounded-lg border border-prpt-amber/40">
+                        <i data-lucide="users" class="w-5 h-5 text-prpt-amber"></i>
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold leading-tight">Sociedades Internas — PRPT</h3>
-                        <p class="text-xs text-emerald-200">Federações Presbiteriais & Secretarias de Causas</p>
+                        <h3 class="font-display text-lg font-bold leading-tight">Sociedades Internas — PRPT</h3>
+                        <p class="text-xs text-prpt-sage">Federações Presbiteriais & Secretarias de Causas</p>
                     </div>
                 </div>
-                <button type="button" onclick="fecharModalSociedades()" class="p-1.5 rounded-lg hover:bg-church-800 text-emerald-200 hover:text-white transition" aria-label="Fechar">
+                <button type="button" onclick="fecharModalSociedades()" class="p-1.5 rounded-lg hover:bg-prpt-pine text-prpt-sage hover:text-white transition" aria-label="Fechar">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <div id="listaSociedadesModal" class="p-6 overflow-y-auto space-y-3 bg-slate-50">
+            <div id="listaSociedadesModal" class="p-6 overflow-y-auto space-y-3 bg-prpt-canvas">
                 <!-- Preenchido via JavaScript -->
             </div>
 
-            <div class="px-6 py-3.5 bg-white border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+            <div class="px-6 py-3.5 bg-white border-t border-prpt-sage/25 flex items-center justify-between text-xs text-prpt-ink/70">
                 <span>Presbitério de Ribeirão Preto (IPB)</span>
-                <button type="button" onclick="fecharModalSociedades()" class="px-4 py-2 bg-church-700 hover:bg-church-800 text-white font-semibold rounded-lg text-xs transition">
+                <button type="button" onclick="fecharModalSociedades()" class="px-4 py-2 bg-prpt-forest hover:bg-prpt-pine text-white font-semibold rounded-lg text-xs transition">
                     Fechar
                 </button>
             </div>
@@ -290,9 +341,7 @@
                 cidade: 'Jardinópolis - SP',
                 instagram: 'https://www.instagram.com/ipjardinopolis/',
                 arroba: '@ipjardinopolis'
-            },
-            
-           
+            }
         ];
 
         const sociedadesInternasPRPT = [
@@ -319,7 +368,7 @@
                 secretario: 'Secretaria Presbiterial do Trabalho Feminino',
                 instagram: 'https://www.instagram.com/saf.iprp',
                 arroba: '@saf.iprp'
-            },
+            }
         ];
 
         function renderizarCarrosselIgrejas() {
@@ -327,22 +376,22 @@
             if (!track) return;
 
             track.innerHTML = igrejasPRPT.map(ig => `
-                <div class="snap-start shrink-0 w-72 sm:w-80 bg-slate-50/80 hover:bg-white rounded-xl border border-slate-200 hover:border-emerald-300 p-5 flex flex-col justify-between transition shadow-sm hover:shadow-md">
+                <div class="snap-start shrink-0 w-72 sm:w-80 bg-prpt-canvas/90 hover:bg-white rounded-xl border border-prpt-sage/35 hover:border-prpt-amber p-5 flex flex-col justify-between transition shadow-sm hover:shadow-md">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-prpt-sage-light text-prpt-forest">
                                 ${ig.tipo || 'Igreja Local'}
                             </span>
-                            <span class="text-xs text-slate-400 flex items-center gap-1">
-                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600"></i>
+                            <span class="text-xs text-prpt-ink/60 flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-prpt-amber"></i>
                                 ${ig.cidade}
                             </span>
                         </div>
 
-                        <h4 class="text-base font-bold text-slate-900 leading-snug mb-1">
+                        <h4 class="font-display text-base font-bold text-prpt-forest leading-snug mb-1">
                             ${ig.nome}
                         </h4>
-                        <p class="text-xs text-slate-500 mb-4">${ig.arroba}</p>
+                        <p class="text-xs text-prpt-ink/65 mb-4">${ig.arroba}</p>
                     </div>
 
                     <a href="${ig.instagram}" target="_blank" rel="noopener noreferrer"
@@ -368,15 +417,15 @@
             if (!container) return;
 
             container.innerHTML = sociedadesInternasPRPT.map(soc => `
-                <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm hover:border-emerald-300 transition">
+                <div class="bg-white rounded-xl border border-prpt-sage/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm hover:border-prpt-amber transition">
                     <div class="flex items-start gap-3.5">
-                        <div class="w-12 h-12 rounded-xl bg-church-50 border border-church-200 text-church-800 font-extrabold text-sm flex items-center justify-center shrink-0">
+                        <div class="w-12 h-12 rounded-xl bg-prpt-amber-light border border-prpt-amber/40 text-prpt-forest font-display font-extrabold text-sm flex items-center justify-center shrink-0">
                             ${soc.sigla}
                         </div>
                         <div>
-                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">${soc.nome}</h4>
-                            <p class="text-xs text-slate-500">${soc.descricao}</p>
-                            <p class="text-xs text-church-700 font-medium mt-1">${soc.secretario}</p>
+                            <h4 class="font-display font-bold text-prpt-forest text-sm sm:text-base">${soc.nome}</h4>
+                            <p class="text-xs text-prpt-ink/70">${soc.descricao}</p>
+                            <p class="text-xs text-prpt-amber-hover font-semibold mt-1">${soc.secretario}</p>
                         </div>
                     </div>
 
