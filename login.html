@@ -1,9 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="h-full bg-slate-50">
+<html lang="pt-BR" class="h-full bg-prpt-canvas">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acesso ao Sistema — Presbitério de Ribeirão Preto</title>
+    <!-- Fontes Google: Montserrat (Títulos) e Inter (Textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
@@ -12,14 +16,21 @@
         tailwind.config = {
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
                     colors: {
-                        church: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            600: '#16a34a',
-                            700: '#15803d',
-                            800: '#166534',
-                            900: '#14532d',
+                        prpt: {
+                            forest: '#083D2B',       // Verde-Floresta da cruz e texto
+                            pine: '#0E5A40',         // Verde-Mata para hover e degradês
+                            sage: '#7D9F8B',         // Verde-Sálvia da chama superior
+                            'sage-light': '#EBF1ED', // Fundo suave sálvia
+                            amber: '#C98A2B',        // Âmbar/Ocre da chama inferior
+                            'amber-hover': '#B07620',
+                            'amber-light': '#FDF6EA',// Fundo dourado claro
+                            canvas: '#F6F7F5',       // Branco-Gelo de fundo da logo
+                            ink: '#2C3A35',          // Grafite esverdeado para textos
                         }
                     }
                 }
@@ -27,45 +38,62 @@
         }
     </script>
 </head>
-<body class="h-full flex flex-col justify-between font-sans text-slate-800 bg-gradient-to-br from-slate-100 via-emerald-50/40 to-slate-100">
+<body class="h-full flex flex-col justify-between font-sans text-prpt-ink bg-prpt-canvas relative">
+
+    <!-- Padrão decorativo sutil no fundo -->
+    <div class="fixed inset-0 opacity-25 pointer-events-none" style="background-image: radial-gradient(#7D9F8B 1px, transparent 1px); background-size: 26px 26px;"></div>
 
     <!-- Top Header -->
-    <header class="bg-church-900 text-white shadow-md">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <a href="./index.html" class="flex items-center space-x-3 hover:opacity-90 transition">
-                <i data-lucide="church" class="w-7 h-7 text-emerald-400"></i>
+    <header class="relative z-10 bg-prpt-forest text-white shadow-md border-b-2 border-prpt-amber">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between">
+            <a href="./index.html" class="flex items-center space-x-3 group">
+                <div class="bg-prpt-canvas p-1.5 rounded-xl shadow-sm border border-prpt-sage/40 flex items-center justify-center w-11 h-11 shrink-0 overflow-hidden">
+                    <img
+                        src="./img/logo-prpt.jpg"
+                        alt="Logo PRPT"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        class="w-full h-full object-contain"
+                    >
+                    <div style="display: none;" class="w-full h-full items-center justify-center text-prpt-forest">
+                        <i data-lucide="landmark" class="w-6 h-6 text-prpt-forest"></i>
+                    </div>
+                </div>
                 <div>
-                    <h1 class="text-base font-bold leading-tight">Presbitério de Ribeirão Preto</h1>
-                    <p class="text-xs text-emerald-200">Igreja Presbiteriana do Brasil • Sínodo Oeste de São Paulo</p>
+                    <h1 class="font-display text-sm sm:text-base font-extrabold leading-tight text-white group-hover:text-prpt-amber-light transition">
+                        Presbitério de Ribeirão Preto
+                    </h1>
+                    <p class="text-[11px] text-prpt-sage uppercase tracking-wider font-medium">
+                        Igreja Presbiteriana do Brasil • Sínodo Oeste de São Paulo
+                    </p>
                 </div>
             </a>
 
-            <a href="./index.html" class="px-3 py-1.5 bg-church-800 hover:bg-church-700 text-emerald-100 rounded-lg text-sm font-medium transition flex items-center gap-1.5 border border-church-700">
-                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <a href="./index.html" class="px-3.5 py-2 bg-prpt-pine hover:bg-prpt-pine/80 text-white rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 border border-prpt-sage/30">
+                <i data-lucide="arrow-left" class="w-4 h-4 text-prpt-amber"></i>
                 <span>Voltar ao Portal</span>
             </a>
         </div>
     </header>
 
     <!-- Main Auth Card -->
-    <main class="flex-1 flex items-center justify-center px-4 py-10">
-        <div class="max-w-md w-full bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+    <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-10">
+        <div class="max-w-md w-full bg-white rounded-2xl shadow-xl border border-prpt-sage/35 overflow-hidden">
 
             <!-- Banner Superior Dinâmico conforme Perfil na URL -->
-            <div id="authHeaderBanner" class="bg-church-800 text-white p-6 text-center">
-                <div id="authIconWrapper" class="w-12 h-12 rounded-xl bg-emerald-700/80 border border-emerald-500/40 flex items-center justify-center mx-auto mb-3">
-                    <i data-lucide="lock" class="w-6 h-6 text-emerald-300"></i>
+            <div id="authHeaderBanner" class="bg-gradient-to-br from-prpt-forest to-prpt-pine text-white p-6 text-center border-b-2 border-prpt-amber">
+                <div id="authIconWrapper" class="w-12 h-12 rounded-xl bg-prpt-amber/20 border border-prpt-amber/50 flex items-center justify-center mx-auto mb-3 shadow-inner">
+                    <i data-lucide="lock" class="w-6 h-6 text-prpt-amber"></i>
                 </div>
-                <h2 id="authTitulo" class="text-xl font-bold">Sistema Estatístico & Conciliar</h2>
-                <p id="authSubtitulo" class="text-xs text-emerald-200 mt-1">Entre com suas credenciais institucionais para continuar</p>
+                <h2 id="authTitulo" class="font-display text-xl font-extrabold tracking-tight">Sistema Estatístico & Conciliar</h2>
+                <p id="authSubtitulo" class="text-xs text-prpt-sage-light/90 mt-1">Entre com suas credenciais institucionais para continuar</p>
             </div>
 
             <!-- Tabs Entrar / Criar Conta -->
-            <div id="tabsContainer" class="grid grid-cols-2 border-b border-slate-200 bg-slate-50">
-                <button type="button" id="tabLogin" onclick="alternarModo('login')" class="py-3 text-sm font-bold text-church-800 bg-white border-b-2 border-church-700 transition">
+            <div id="tabsContainer" class="grid grid-cols-2 border-b border-prpt-sage/25 bg-prpt-canvas">
+                <button type="button" id="tabLogin" onclick="alternarModo('login')" class="py-3.5 text-sm font-display font-bold text-prpt-forest bg-white border-b-2 border-prpt-amber transition">
                     Entrar
                 </button>
-                <button type="button" id="tabCadastro" onclick="alternarModo('cadastro')" class="py-3 text-sm font-medium text-slate-500 hover:text-slate-800 transition">
+                <button type="button" id="tabCadastro" onclick="alternarModo('cadastro')" class="py-3.5 text-sm font-medium text-prpt-ink/65 hover:text-prpt-forest transition">
                     Primeiro Acesso
                 </button>
             </div>
@@ -77,27 +105,27 @@
                 <!-- FORMULÁRIO DE LOGIN -->
                 <form id="formLogin" onsubmit="realizarLogin(event)" class="space-y-4">
                     <div>
-                        <label for="loginEmail" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">E-mail Cadastrado</label>
+                        <label for="loginEmail" class="block text-xs font-semibold text-prpt-forest uppercase tracking-wider mb-1.5">E-mail Cadastrado</label>
                         <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-prpt-sage">
                                 <i data-lucide="mail" class="w-4 h-4"></i>
                             </span>
-                            <input type="email" id="loginEmail" required placeholder="seuemail@igreja.org.br" class="w-full pl-9 pr-3 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-church-600 focus:border-church-600">
+                            <input type="email" id="loginEmail" required placeholder="seuemail@igreja.org.br" class="w-full pl-9 pr-3 py-2.5 text-sm border border-prpt-sage/45 rounded-lg focus:outline-none focus:ring-2 focus:ring-prpt-amber/50 focus:border-prpt-amber bg-prpt-canvas/40">
                         </div>
                     </div>
 
                     <div>
-                        <label for="loginSenha" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Senha</label>
+                        <label for="loginSenha" class="block text-xs font-semibold text-prpt-forest uppercase tracking-wider mb-1.5">Senha</label>
                         <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-prpt-sage">
                                 <i data-lucide="key-round" class="w-4 h-4"></i>
                             </span>
-                            <input type="password" id="loginSenha" required placeholder="••••••••" class="w-full pl-9 pr-3 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-church-600 focus:border-church-600">
+                            <input type="password" id="loginSenha" required placeholder="••••••••" class="w-full pl-9 pr-3 py-2.5 text-sm border border-prpt-sage/45 rounded-lg focus:outline-none focus:ring-2 focus:ring-prpt-amber/50 focus:border-prpt-amber bg-prpt-canvas/40">
                         </div>
                     </div>
 
-                    <button type="submit" id="btnEntrar" class="w-full py-2.5 px-4 bg-church-700 hover:bg-church-800 text-white font-semibold rounded-lg text-sm shadow-sm transition flex items-center justify-center gap-2">
-                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                    <button type="submit" id="btnEntrar" class="w-full py-3 px-4 bg-prpt-forest hover:bg-prpt-pine text-white font-display font-bold rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2 mt-2">
+                        <i data-lucide="log-in" class="w-4 h-4 text-prpt-amber"></i>
                         <span>Acessar Sistema</span>
                     </button>
                 </form>
@@ -105,29 +133,29 @@
                 <!-- FORMULÁRIO DE CADASTRO -->
                 <form id="formCadastro" onsubmit="realizarCadastro(event)" class="hidden space-y-4">
                     <div>
-                        <label for="cadPerfil" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Tipo de Conta *</label>
-                        <select id="cadPerfil" onchange="atualizarPlaceholderCadastro()" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-church-600 bg-white">
+                        <label for="cadPerfil" class="block text-xs font-semibold text-prpt-forest uppercase tracking-wider mb-1.5">Tipo de Conta *</label>
+                        <select id="cadPerfil" onchange="atualizarPlaceholderCadastro()" class="w-full px-3 py-2.5 text-sm border border-prpt-sage/45 rounded-lg focus:outline-none focus:ring-2 focus:ring-prpt-amber/50 focus:border-prpt-amber bg-white">
                             <option value="IGREJA">Igreja Local / Congregação Presbiterial</option>
                             <option value="MINISTRO">Pastor / Ministro Presbiteriano</option>
                         </select>
                     </div>
 
                     <div>
-                        <label id="labelCadNome" for="cadNome" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Nome da Igreja Local *</label>
-                        <input type="text" id="cadNome" required placeholder="Ex: Igreja Presbiteriana Central de Ribeirão Preto" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-church-600">
+                        <label id="labelCadNome" for="cadNome" class="block text-xs font-semibold text-prpt-forest uppercase tracking-wider mb-1.5">Nome da Igreja Local *</label>
+                        <input type="text" id="cadNome" required placeholder="Ex: Igreja Presbiteriana Central de Ribeirão Preto" class="w-full px-3 py-2.5 text-sm border border-prpt-sage/45 rounded-lg focus:outline-none focus:ring-2 focus:ring-prpt-amber/50 focus:border-prpt-amber bg-prpt-canvas/40">
                     </div>
 
                     <div>
-                        <label for="cadEmail" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">E-mail Institucional *</label>
-                        <input type="email" id="cadEmail" required placeholder="secretaria@igreja.org.br" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-church-600">
+                        <label for="cadEmail" class="block text-xs font-semibold text-prpt-forest uppercase tracking-wider mb-1.5">E-mail Institucional *</label>
+                        <input type="email" id="cadEmail" required placeholder="secretaria@igreja.org.br" class="w-full px-3 py-2.5 text-sm border border-prpt-sage/45 rounded-lg focus:outline-none focus:ring-2 focus:ring-prpt-amber/50 focus:border-prpt-amber bg-prpt-canvas/40">
                     </div>
 
                     <div>
-                        <label for="cadSenha" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Crie uma Senha *</label>
-                        <input type="password" id="cadSenha" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-church-600">
+                        <label for="cadSenha" class="block text-xs font-semibold text-prpt-forest uppercase tracking-wider mb-1.5">Crie uma Senha *</label>
+                        <input type="password" id="cadSenha" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full px-3 py-2.5 text-sm border border-prpt-sage/45 rounded-lg focus:outline-none focus:ring-2 focus:ring-prpt-amber/50 focus:border-prpt-amber bg-prpt-canvas/40">
                     </div>
 
-                    <button type="submit" id="btnCadastrar" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg text-sm shadow-sm transition flex items-center justify-center gap-2">
+                    <button type="submit" id="btnCadastrar" class="w-full py-3 px-4 bg-prpt-amber hover:bg-prpt-amber-hover text-white font-display font-bold rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2 mt-2">
                         <i data-lucide="user-plus" class="w-4 h-4"></i>
                         <span>Criar Conta e Continuar</span>
                     </button>
@@ -137,19 +165,19 @@
     </main>
 
     <!-- Footer -->
-    <footer class="py-4 text-center text-xs text-slate-500">
-        Presbitério de Ribeirão Preto (PRPT) • Secretaria Executiva
+    <footer class="relative z-10 py-4 text-center text-xs text-prpt-ink/70 border-t border-prpt-sage/20 bg-white/60">
+        <span class="font-semibold text-prpt-forest">Presbitério de Ribeirão Preto (PRPT)</span> • Secretaria Executiva
     </footer>
 
     <!-- Modal de Bloqueio de Acesso Administrativo -->
-    <div id="modalAcessoAdminNegado" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 text-center">
-            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4">
+    <div id="modalAcessoAdminNegado" class="hidden fixed inset-0 bg-prpt-forest/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-prpt-sage/40 text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center mx-auto mb-4">
                 <i data-lucide="shield-alert" class="w-6 h-6"></i>
             </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-2">Acesso Administrativo Negado</h3>
-            <p class="text-sm text-slate-600 mb-6">Seu perfil não é administrativo ou seus dados de login estão incorretos.</p>
-            <button type="button" onclick="window.location.href = './index.html'" class="w-full py-2.5 px-4 bg-church-700 hover:bg-church-800 text-white font-semibold rounded-lg text-sm transition">
+            <h3 class="font-display text-lg font-bold text-prpt-forest mb-2">Acesso Administrativo Negado</h3>
+            <p class="text-sm text-prpt-ink/75 mb-6">Seu perfil não é administrativo ou seus dados de login estão incorretos.</p>
+            <button type="button" onclick="window.location.href = './index.html'" class="w-full py-2.5 px-4 bg-prpt-forest hover:bg-prpt-pine text-white font-semibold rounded-lg text-sm transition">
                 OK
             </button>
         </div>
@@ -175,7 +203,7 @@
             const tabsContainer = document.getElementById('tabsContainer');
 
             if (modoAdminSolicitado) {
-                banner.className = 'bg-slate-900 text-white p-6 text-center';
+                banner.className = 'bg-prpt-forest text-white p-6 text-center border-b-2 border-prpt-amber';
                 titulo.innerText = 'Acesso Administrativo — PRPT';
                 subtitulo.innerText = 'Área restrita à Mesa Administrativa e Secretaria Executiva';
                 // Oculta aba de cadastro público quando o acesso é administrativo
@@ -203,13 +231,13 @@
             if (modo === 'login') {
                 formLogin.classList.remove('hidden');
                 formCadastro.classList.add('hidden');
-                tabLogin.className = 'py-3 text-sm font-bold text-church-800 bg-white border-b-2 border-church-700 transition';
-                tabCadastro.className = 'py-3 text-sm font-medium text-slate-500 hover:text-slate-800 transition';
+                tabLogin.className = 'py-3.5 text-sm font-display font-bold text-prpt-forest bg-white border-b-2 border-prpt-amber transition';
+                tabCadastro.className = 'py-3.5 text-sm font-medium text-prpt-ink/65 hover:text-prpt-forest transition';
             } else {
                 formLogin.classList.add('hidden');
                 formCadastro.classList.remove('hidden');
-                tabCadastro.className = 'py-3 text-sm font-bold text-church-800 bg-white border-b-2 border-church-700 transition';
-                tabLogin.className = 'py-3 text-sm font-medium text-slate-500 hover:text-slate-800 transition';
+                tabCadastro.className = 'py-3.5 text-sm font-display font-bold text-prpt-forest bg-white border-b-2 border-prpt-amber transition';
+                tabLogin.className = 'py-3.5 text-sm font-medium text-prpt-ink/65 hover:text-prpt-forest transition';
             }
         }
 
@@ -232,7 +260,7 @@
             box.className = 'mb-4 p-3.5 rounded-lg text-xs font-medium border ' +
                 (tipo === 'erro'
                     ? 'bg-rose-50 border-rose-200 text-rose-800'
-                    : 'bg-emerald-50 border-emerald-200 text-emerald-800');
+                    : 'bg-prpt-sage-light border-prpt-sage text-prpt-forest');
             box.innerText = mensagem;
             box.classList.remove('hidden');
         }
