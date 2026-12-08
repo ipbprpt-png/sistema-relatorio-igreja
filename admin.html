@@ -1,9 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="h-full bg-slate-50">
+<html lang="pt-BR" class="h-full bg-prpt-canvas">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Administração PRPT — Secretaria Executiva</title>
+    <!-- Fontes Google: Montserrat (Títulos) e Inter (Textos e Tabelas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
@@ -12,14 +16,21 @@
         tailwind.config = {
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
                     colors: {
-                        church: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            600: '#16a34a',
-                            700: '#15803d',
-                            800: '#166534',
-                            900: '#14532d',
+                        prpt: {
+                            forest: '#083D2B',       // Verde-Floresta da cruz e texto
+                            pine: '#0E5A40',         // Verde-Mata para hover e degradês
+                            sage: '#7D9F8B',         // Verde-Sálvia da chama superior
+                            'sage-light': '#EBF1ED', // Fundo suave sálvia
+                            amber: '#C98A2B',        // Âmbar/Ocre da chama inferior
+                            'amber-hover': '#B07620',
+                            'amber-light': '#FDF6EA',// Fundo dourado claro
+                            canvas: '#F6F7F5',       // Branco-Gelo de fundo da logo
+                            ink: '#2C3A35',          // Grafite esverdeado para textos
                         }
                     }
                 }
@@ -38,48 +49,56 @@
         }
     </style>
 </head>
-<body class="h-full text-slate-800 flex flex-col font-sans">
+<body class="h-full text-prpt-ink bg-prpt-canvas flex flex-col font-sans">
 
     <!-- Header -->
-    <header class="bg-church-900 text-white shadow-md sticky top-0 z-40 no-print">
+    <header class="bg-prpt-forest text-white shadow-md sticky top-0 z-40 no-print border-b-2 border-prpt-amber">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-center justify-between py-3 gap-3">
                 <div class="flex items-center space-x-3">
-                    <div class="p-2 bg-emerald-800/70 rounded-lg border border-emerald-600/40">
-                        <i data-lucide="shield-check" class="w-7 h-7 text-emerald-400"></i>
+                    <div class="bg-prpt-canvas p-1.5 rounded-xl shadow-sm border border-prpt-sage/40 flex items-center justify-center w-11 h-11 shrink-0 overflow-hidden">
+                        <img
+                            src="./img/logo-prpt.jpg"
+                            alt="Logo PRPT"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            class="w-full h-full object-contain"
+                        >
+                        <div style="display: none;" class="w-full h-full items-center justify-center text-prpt-forest">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-prpt-forest"></i>
+                        </div>
                     </div>
                     <div>
-                        <h1 class="text-lg font-bold leading-tight">Secretaria Executiva — PRPT</h1>
-                        <p class="text-xs text-emerald-200" id="adminNomeHeader">Presbitério de Ribeirão Preto • Painel Administrativo</p>
+                        <h1 class="font-display text-base sm:text-lg font-extrabold leading-tight text-white">Secretaria Executiva — PRPT</h1>
+                        <p class="text-xs text-prpt-sage font-medium" id="adminNomeHeader">Presbitério de Ribeirão Preto • Painel Administrativo</p>
                     </div>
                 </div>
 
                 <div class="flex items-center space-x-2">
                     <!-- Seletor de Ano -->
-                    <div class="flex items-center bg-church-800 border border-church-700 rounded-lg px-2.5 py-1">
-                        <label for="selectAno" class="text-xs text-emerald-200 mr-2 font-medium">Exercício:</label>
-                        <select id="selectAno" onchange="carregarPainel()" class="bg-transparent text-white text-sm font-bold focus:outline-none cursor-pointer">
-                            <option value="2026" class="text-slate-900">2026</option>
-                            <option value="2025" class="text-slate-900">2025</option>
-                            <option value="2027" class="text-slate-900">2027</option>
+                    <div class="flex items-center bg-prpt-pine border border-prpt-sage/35 rounded-lg px-2.5 py-1.5">
+                        <label for="selectAno" class="text-xs text-prpt-sage-light mr-2 font-medium">Exercício:</label>
+                        <select id="selectAno" onchange="carregarPainel()" class="bg-transparent text-prpt-amber font-display text-sm font-bold focus:outline-none cursor-pointer">
+                            <option value="2026" class="text-prpt-forest">2026</option>
+                            <option value="2025" class="text-prpt-forest">2025</option>
+                            <option value="2027" class="text-prpt-forest">2027</option>
                         </select>
                     </div>
 
-                    <button type="button" onclick="carregarPainel()" title="Atualizar dados" class="p-2 bg-church-800 hover:bg-church-700 text-emerald-200 hover:text-white rounded-lg transition border border-church-700">
+                    <button type="button" onclick="carregarPainel()" title="Atualizar dados" class="p-2 bg-prpt-pine hover:bg-prpt-pine/80 text-prpt-sage-light hover:text-prpt-amber rounded-lg transition border border-prpt-sage/35">
                         <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                     </button>
 
-                    <a href="./index.html" class="px-3 py-1.5 bg-church-800 hover:bg-church-700 text-slate-200 hover:text-white rounded-lg text-sm font-medium transition flex items-center space-x-1.5 border border-church-700">
-                        <i data-lucide="landmark" class="w-4 h-4"></i>
+                    <a href="./index.html" class="px-3 py-1.5 bg-prpt-pine hover:bg-prpt-pine/80 text-white rounded-lg text-sm font-medium transition flex items-center space-x-1.5 border border-prpt-sage/35">
+                        <i data-lucide="landmark" class="w-4 h-4 text-prpt-sage"></i>
                         <span class="hidden md:inline">Portal</span>
                     </a>
 
-                    <button type="button" onclick="window.print()" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-semibold rounded-lg text-sm transition flex items-center space-x-1.5 shadow-sm">
+                    <button type="button" onclick="window.print()" class="px-3.5 py-1.5 bg-prpt-amber hover:bg-prpt-amber-hover text-white font-semibold rounded-lg text-sm transition flex items-center space-x-1.5 shadow-sm">
                         <i data-lucide="printer" class="w-4 h-4"></i>
                         <span class="hidden sm:inline">Imprimir</span>
                     </button>
 
-                    <button type="button" onclick="fazerLogout()" class="px-3 py-1.5 bg-rose-800 hover:bg-rose-700 text-white rounded-lg text-sm font-medium transition flex items-center space-x-1.5 border border-rose-700">
+                    <button type="button" onclick="fazerLogout()" class="px-3 py-1.5 bg-rose-900/90 hover:bg-rose-800 text-white rounded-lg text-sm font-medium transition flex items-center space-x-1.5 border border-rose-700/60">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
                         <span class="hidden md:inline">Sair</span>
                     </button>
@@ -89,9 +108,9 @@
     </header>
 
     <!-- Print Header -->
-    <div class="hidden print-only p-6 text-center border-b border-slate-300 mb-6">
-        <h1 class="text-2xl font-bold uppercase text-slate-900">Presbitério de Ribeirão Preto (PRPT)</h1>
-        <p class="text-sm text-slate-600" id="printSubtitulo">Relatório Consolidado da Secretaria Executiva</p>
+    <div class="hidden print-only p-6 text-center border-b-2 border-prpt-forest mb-6">
+        <h1 class="font-display text-2xl font-extrabold uppercase text-prpt-forest">Presbitério de Ribeirão Preto (PRPT)</h1>
+        <p class="text-sm text-prpt-ink/80" id="printSubtitulo">Relatório Consolidado da Secretaria Executiva</p>
     </div>
 
     <!-- Main Content -->
@@ -99,76 +118,76 @@
 
         <!-- Cards de Indicadores -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
-            <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-                <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase mb-1">
+            <div class="bg-white rounded-xl p-4 border border-prpt-sage/30 border-l-4 border-l-prpt-forest shadow-sm">
+                <div class="flex items-center justify-between text-prpt-ink/65 text-xs font-semibold uppercase mb-1">
                     <span>Igrejas Cadastradas</span>
-                    <i data-lucide="church" class="w-4 h-4 text-church-700"></i>
+                    <i data-lucide="church" class="w-4 h-4 text-prpt-forest"></i>
                 </div>
-                <div class="text-2xl font-bold text-slate-900" id="kpiTotalIgrejas">0</div>
-                <p class="text-xs text-slate-500 mt-1" id="kpiIgrejasSub">0 estatísticos • 0 conselhos</p>
+                <div class="font-display text-2xl font-extrabold text-prpt-forest" id="kpiTotalIgrejas">0</div>
+                <p class="text-xs text-prpt-ink/65 mt-1" id="kpiIgrejasSub">0 estatísticos • 0 conselhos</p>
             </div>
 
-            <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-                <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase mb-1">
+            <div class="bg-white rounded-xl p-4 border border-prpt-sage/30 border-l-4 border-l-prpt-pine shadow-sm">
+                <div class="flex items-center justify-between text-prpt-ink/65 text-xs font-semibold uppercase mb-1">
                     <span>Comungantes (Atual)</span>
-                    <i data-lucide="users" class="w-4 h-4 text-emerald-600"></i>
+                    <i data-lucide="users" class="w-4 h-4 text-prpt-pine"></i>
                 </div>
-                <div class="text-2xl font-bold text-emerald-800" id="kpiComungantes">0</div>
-                <p class="text-xs text-slate-500 mt-1" id="kpiNaoComungantes">0 não-comungantes</p>
+                <div class="font-display text-2xl font-extrabold text-prpt-pine" id="kpiComungantes">0</div>
+                <p class="text-xs text-prpt-ink/65 mt-1" id="kpiNaoComungantes">0 não-comungantes</p>
             </div>
 
-            <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-                <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase mb-1">
+            <div class="bg-white rounded-xl p-4 border border-prpt-sage/30 border-l-4 border-l-prpt-sage shadow-sm">
+                <div class="flex items-center justify-between text-prpt-ink/65 text-xs font-semibold uppercase mb-1">
                     <span>Receita Executada</span>
-                    <i data-lucide="trending-up" class="w-4 h-4 text-emerald-600"></i>
+                    <i data-lucide="trending-up" class="w-4 h-4 text-prpt-forest"></i>
                 </div>
-                <div class="text-xl font-bold text-slate-900 truncate" id="kpiReceita">R$ 0,00</div>
-                <p class="text-xs text-slate-500 mt-1">Soma Bloco IV (Ano Anterior)</p>
+                <div class="font-display text-xl font-extrabold text-prpt-forest truncate" id="kpiReceita">R$ 0,00</div>
+                <p class="text-xs text-prpt-ink/65 mt-1">Soma Bloco IV (Ano Anterior)</p>
             </div>
 
-            <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-                <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase mb-1">
+            <div class="bg-white rounded-xl p-4 border border-prpt-sage/30 border-l-4 border-l-prpt-amber shadow-sm">
+                <div class="flex items-center justify-between text-prpt-ink/65 text-xs font-semibold uppercase mb-1">
                     <span>Orçamento Previsto</span>
-                    <i data-lucide="calculator" class="w-4 h-4 text-sky-600"></i>
+                    <i data-lucide="calculator" class="w-4 h-4 text-prpt-amber"></i>
                 </div>
-                <div class="text-xl font-bold text-slate-900 truncate" id="kpiOrcamento">R$ 0,00</div>
-                <p class="text-xs text-slate-500 mt-1">Soma Bloco V (Ano Seguinte)</p>
+                <div class="font-display text-xl font-extrabold text-prpt-forest truncate" id="kpiOrcamento">R$ 0,00</div>
+                <p class="text-xs text-prpt-ink/65 mt-1">Soma Bloco V (Ano Seguinte)</p>
             </div>
 
-            <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-                <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase mb-1">
+            <div class="bg-white rounded-xl p-4 border border-prpt-sage/30 border-l-4 border-l-prpt-amber-hover shadow-sm">
+                <div class="flex items-center justify-between text-prpt-ink/65 text-xs font-semibold uppercase mb-1">
                     <span>Ministros / Relatórios</span>
-                    <i data-lucide="book-open" class="w-4 h-4 text-amber-600"></i>
+                    <i data-lucide="book-open" class="w-4 h-4 text-prpt-amber-hover"></i>
                 </div>
-                <div class="text-2xl font-bold text-slate-900" id="kpiMinistros">0</div>
-                <p class="text-xs text-slate-500 mt-1" id="kpiMinistrosContas">0 contas de ministros</p>
+                <div class="font-display text-2xl font-extrabold text-prpt-amber-hover" id="kpiMinistros">0</div>
+                <p class="text-xs text-prpt-ink/65 mt-1" id="kpiMinistrosContas">0 contas de ministros</p>
             </div>
         </div>
 
         <!-- Navegação de Abas -->
-        <div class="no-print mb-6 bg-white rounded-xl shadow-sm border border-slate-200 p-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="no-print mb-6 bg-white rounded-xl shadow-sm border border-prpt-sage/30 p-2 flex flex-wrap items-center justify-between gap-2">
             <nav class="flex flex-wrap gap-1.5" id="adminTabs">
-                <button type="button" onclick="mudarAba('igrejas')" id="btn-tab-igrejas" class="px-4 py-2 rounded-lg text-sm font-semibold bg-church-50 text-church-800 border border-church-200 flex items-center gap-2 transition">
-                    <i data-lucide="building-2" class="w-4 h-4"></i>
+                <button type="button" onclick="mudarAba('igrejas')" id="btn-tab-igrejas" class="px-4 py-2 rounded-lg text-sm font-display font-bold bg-prpt-amber-light text-prpt-forest border border-prpt-amber/60 flex items-center gap-2 transition">
+                    <i data-lucide="building-2" class="w-4 h-4 text-prpt-amber"></i>
                     <span>Igrejas (Estatístico & Conselho)</span>
                 </button>
-                <button type="button" onclick="mudarAba('ministros')" id="btn-tab-ministros" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 flex items-center gap-2 transition">
+                <button type="button" onclick="mudarAba('ministros')" id="btn-tab-ministros" class="px-4 py-2 rounded-lg text-sm font-medium text-prpt-ink/75 hover:bg-prpt-canvas flex items-center gap-2 transition">
                     <i data-lucide="user-check" class="w-4 h-4"></i>
                     <span>Relatórios de Ministros</span>
                 </button>
-                <button type="button" onclick="mudarAba('consolidado')" id="btn-tab-consolidado" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 flex items-center gap-2 transition">
+                <button type="button" onclick="mudarAba('consolidado')" id="btn-tab-consolidado" class="px-4 py-2 rounded-lg text-sm font-medium text-prpt-ink/75 hover:bg-prpt-canvas flex items-center gap-2 transition">
                     <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
                     <span>Consolidado do Presbitério</span>
                 </button>
-                <button type="button" onclick="mudarAba('usuarios')" id="btn-tab-usuarios" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 flex items-center gap-2 transition">
+                <button type="button" onclick="mudarAba('usuarios')" id="btn-tab-usuarios" class="px-4 py-2 rounded-lg text-sm font-medium text-prpt-ink/75 hover:bg-prpt-canvas flex items-center gap-2 transition">
                     <i data-lucide="user-cog" class="w-4 h-4"></i>
                     <span>Usuários & Permissões</span>
                 </button>
             </nav>
 
             <div class="flex items-center gap-2">
-                <button type="button" onclick="exportarCSV()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
-                    <i data-lucide="download" class="w-4 h-4 text-emerald-400"></i>
+                <button type="button" onclick="exportarCSV()" class="px-3.5 py-2 bg-prpt-forest hover:bg-prpt-pine text-white rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="download" class="w-4 h-4 text-prpt-amber"></i>
                     <span>Exportar CSV (Excel)</span>
                 </button>
             </div>
@@ -178,21 +197,21 @@
         <div id="statusBanner" class="hidden mb-6 p-4 rounded-xl border text-sm flex items-center justify-between"></div>
 
         <!-- ================= ABA 1: IGREJAS ================= -->
-        <section id="aba-igrejas" class="aba-panel bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-            <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <section id="aba-igrejas" class="aba-panel bg-white rounded-xl shadow-sm border border-prpt-sage/30 overflow-hidden">
+            <div class="p-5 border-b border-prpt-sage/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-lg font-bold text-slate-900">Acompanhamento das Igrejas Locais</h2>
-                    <p class="text-xs text-slate-500">Status de envio do Relatório Estatístico/Financeiro e do Relatório do Conselho.</p>
+                    <h2 class="font-display text-lg font-bold text-prpt-forest">Acompanhamento das Igrejas Locais</h2>
+                    <p class="text-xs text-prpt-ink/70">Status de envio do Relatório Estatístico/Financeiro e do Relatório do Conselho.</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <input type="text" id="filtroIgreja" oninput="renderizarTabelaIgrejas()" placeholder="Filtrar igreja ou e-mail..." class="px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-church-600 w-64">
+                    <input type="text" id="filtroIgreja" oninput="renderizarTabelaIgrejas()" placeholder="Filtrar igreja ou e-mail..." class="px-3 py-1.5 text-sm border border-prpt-sage/45 rounded-lg focus:outline-none focus:ring-2 focus:ring-prpt-amber/50 focus:border-prpt-amber bg-prpt-canvas/40 w-64">
                 </div>
             </div>
 
             <div class="table-responsive">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase">
+                        <tr class="bg-prpt-sage-light/70 border-b border-prpt-sage/30 text-xs font-bold text-prpt-forest uppercase tracking-wider">
                             <th class="py-3 px-4">Igreja / Campo</th>
                             <th class="py-3 px-4 text-center">Estatístico & Fin.</th>
                             <th class="py-3 px-4 text-center">Rel. Conselho</th>
@@ -201,27 +220,27 @@
                             <th class="py-3 px-4 text-center no-print">Ações</th>
                         </tr>
                     </thead>
-                    <tbody id="tbodyIgrejas" class="divide-y divide-slate-200 text-sm">
-                        <tr><td colspan="6" class="py-8 text-center text-slate-400">Carregando dados...</td></tr>
+                    <tbody id="tbodyIgrejas" class="divide-y divide-prpt-sage/20 text-sm">
+                        <tr><td colspan="6" class="py-8 text-center text-prpt-ink/50">Carregando dados...</td></tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
         <!-- ================= ABA 2: MINISTROS ================= -->
-        <section id="aba-ministros" class="aba-panel hidden bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-            <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <section id="aba-ministros" class="aba-panel hidden bg-white rounded-xl shadow-sm border border-prpt-sage/30 overflow-hidden">
+            <div class="p-5 border-b border-prpt-sage/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-lg font-bold text-slate-900">Relatórios Individuais dos Ministros</h2>
-                    <p class="text-xs text-slate-500">Relatórios enviados pelos pastores efetivos, auxiliares, evangelistas e jubilados.</p>
+                    <h2 class="font-display text-lg font-bold text-prpt-forest">Relatórios Individuais dos Ministros</h2>
+                    <p class="text-xs text-prpt-ink/70">Relatórios enviados pelos pastores efetivos, auxiliares, evangelistas e jubilados.</p>
                 </div>
-                <input type="text" id="filtroMinistro" oninput="renderizarTabelaMinistros()" placeholder="Buscar ministro ou campo..." class="px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-church-600 w-64">
+                <input type="text" id="filtroMinistro" oninput="renderizarTabelaMinistros()" placeholder="Buscar ministro ou campo..." class="px-3 py-1.5 text-sm border border-prpt-sage/45 rounded-lg focus:outline-none focus:ring-2 focus:ring-prpt-amber/50 focus:border-prpt-amber bg-prpt-canvas/40 w-64">
             </div>
 
             <div class="table-responsive">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase">
+                        <tr class="bg-prpt-sage-light/70 border-b border-prpt-sage/30 text-xs font-bold text-prpt-forest uppercase tracking-wider">
                             <th class="py-3 px-4">Nome do Ministro</th>
                             <th class="py-3 px-4">Conta Vinculada</th>
                             <th class="py-3 px-4">Campo / Designação</th>
@@ -229,67 +248,68 @@
                             <th class="py-3 px-4 text-center no-print">Ações</th>
                         </tr>
                     </thead>
-                    <tbody id="tbodyMinistros" class="divide-y divide-slate-200 text-sm">
-                        <tr><td colspan="5" class="py-8 text-center text-slate-400">Carregando relatórios...</td></tr>
+                    <tbody id="tbodyMinistros" class="divide-y divide-prpt-sage/20 text-sm">
+                        <tr><td colspan="5" class="py-8 text-center text-prpt-ink/50">Carregando relatórios...</td></tr>
                     </tbody>
                 </table>
             </div>
         </section>
-<!-- ================= ABA 3: CONSOLIDADO GERAL ================= -->
+
+        <!-- ================= ABA 3: CONSOLIDADO GERAL ================= -->
         <section id="aba-consolidado" class="aba-panel hidden space-y-6">
             <!-- BLOCO A: CONSOLIDADO DAS IGREJAS -->
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                <div class="border-b border-slate-200 pb-4 mb-6 flex flex-wrap items-center justify-between gap-2">
+            <div class="bg-white rounded-xl shadow-sm border border-prpt-sage/30 border-t-4 border-t-prpt-forest p-6">
+                <div class="border-b border-prpt-sage/25 pb-4 mb-6 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h2 class="text-lg font-bold text-slate-900">Consolidado Estatístico e Financeiro das Igrejas</h2>
-                        <p class="text-xs text-slate-500">Soma automática de todos os relatórios estatísticos enviados no exercício selecionado.</p>
+                        <h2 class="font-display text-lg font-bold text-prpt-forest">Consolidado Estatístico e Financeiro das Igrejas</h2>
+                        <p class="text-xs text-prpt-ink/70">Soma automática de todos os relatórios estatísticos enviados no exercício selecionado.</p>
                     </div>
-                    <span class="text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full" id="badgeConsolidadoQtd">0 igrejas computadas</span>
+                    <span class="text-xs font-bold bg-prpt-sage-light text-prpt-forest border border-prpt-sage/40 px-3 py-1 rounded-full" id="badgeConsolidadoQtd">0 igrejas computadas</span>
                 </div>
 
                 <!-- Grid Consolidado: Estrutura & Membros -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-                    <div class="border border-slate-200 rounded-lg p-4 bg-slate-50/50">
-                        <h3 class="text-sm font-bold text-church-800 uppercase tracking-wider mb-3">1. Estrutura & Departamentos (Soma PRPT)</h3>
-                        <dl class="divide-y divide-slate-200 text-sm" id="listaConsolidadoEstrutura"></dl>
+                    <div class="border border-prpt-sage/30 rounded-lg p-4 bg-prpt-canvas/70">
+                        <h3 class="font-display text-sm font-bold text-prpt-forest uppercase tracking-wider mb-3">1. Estrutura & Departamentos (Soma PRPT)</h3>
+                        <dl class="divide-y divide-prpt-sage/20 text-sm" id="listaConsolidadoEstrutura"></dl>
                     </div>
 
-                    <div class="border border-slate-200 rounded-lg p-4 bg-slate-50/50">
-                        <h3 class="text-sm font-bold text-church-800 uppercase tracking-wider mb-3">2. Rol de Membros Consolidado</h3>
-                        <dl class="divide-y divide-slate-200 text-sm" id="listaConsolidadoMembros"></dl>
+                    <div class="border border-prpt-sage/30 rounded-lg p-4 bg-prpt-canvas/70">
+                        <h3 class="font-display text-sm font-bold text-prpt-forest uppercase tracking-wider mb-3">2. Rol de Membros Consolidado</h3>
+                        <dl class="divide-y divide-prpt-sage/20 text-sm" id="listaConsolidadoMembros"></dl>
                     </div>
                 </div>
 
                 <!-- Grid Consolidado: Finanças -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="border border-slate-200 rounded-lg p-4 bg-slate-50/50">
-                        <h3 class="text-sm font-bold text-emerald-800 uppercase tracking-wider mb-3">3. Receitas Executadas (Bloco IV) vs. Previstas (Bloco V)</h3>
+                    <div class="border border-prpt-sage/30 rounded-lg p-4 bg-prpt-canvas/70">
+                        <h3 class="font-display text-sm font-bold text-prpt-pine uppercase tracking-wider mb-3">3. Receitas Executadas (Bloco IV) vs. Previstas (Bloco V)</h3>
                         <div class="table-responsive">
                             <table class="w-full text-sm">
                                 <thead>
-                                    <tr class="text-xs text-slate-500 border-b border-slate-200">
+                                    <tr class="text-xs text-prpt-ink/65 border-b border-prpt-sage/30">
                                         <th class="py-2 text-left">Rubrica</th>
                                         <th class="py-2 text-right">Executado (B. IV)</th>
                                         <th class="py-2 text-right">Orçado (B. V)</th>
                                     </tr>
                                 </thead>
-                                <tbody id="tbodyConsolidadoReceitas" class="divide-y divide-slate-200"></tbody>
+                                <tbody id="tbodyConsolidadoReceitas" class="divide-y divide-prpt-sage/20"></tbody>
                             </table>
                         </div>
                     </div>
 
-                    <div class="border border-slate-200 rounded-lg p-4 bg-slate-50/50">
-                        <h3 class="text-sm font-bold text-rose-800 uppercase tracking-wider mb-3">4. Despesas Executadas (Bloco IV) vs. Previstas (Bloco V)</h3>
+                    <div class="border border-prpt-sage/30 rounded-lg p-4 bg-prpt-canvas/70">
+                        <h3 class="font-display text-sm font-bold text-rose-800 uppercase tracking-wider mb-3">4. Despesas Executadas (Bloco IV) vs. Previstas (Bloco V)</h3>
                         <div class="table-responsive">
                             <table class="w-full text-sm">
                                 <thead>
-                                    <tr class="text-xs text-slate-500 border-b border-slate-200">
+                                    <tr class="text-xs text-prpt-ink/65 border-b border-prpt-sage/30">
                                         <th class="py-2 text-left">Rubrica</th>
                                         <th class="py-2 text-right">Executado (B. IV)</th>
                                         <th class="py-2 text-right">Orçado (B. V)</th>
                                     </tr>
                                 </thead>
-                                <tbody id="tbodyConsolidadoDespesas" class="divide-y divide-slate-200"></tbody>
+                                <tbody id="tbodyConsolidadoDespesas" class="divide-y divide-prpt-sage/20"></tbody>
                             </table>
                         </div>
                     </div>
@@ -297,15 +317,15 @@
             </div>
 
             <!-- BLOCO B: CONSOLIDADO DOS MINISTROS -->
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                <div class="border-b border-slate-200 pb-4 mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div class="bg-white rounded-xl shadow-sm border border-prpt-sage/30 border-t-4 border-t-prpt-amber p-6">
+                <div class="border-b border-prpt-sage/25 pb-4 mb-6 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h2 class="text-lg font-bold text-slate-900">Consolidado dos Relatórios Ministeriais</h2>
-                        <p class="text-xs text-slate-500">Totalização automática dos atos pastorais, pregações, visitas e atividades dos ministros do PRPT.</p>
+                        <h2 class="font-display text-lg font-bold text-prpt-forest">Consolidado dos Relatórios Ministeriais</h2>
+                        <p class="text-xs text-prpt-ink/70">Totalização automática dos atos pastorais, pregações, visitas e atividades dos ministros do PRPT.</p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full" id="badgeConsolidadoMinistrosQtd">0 relatórios computados</span>
-                        <button type="button" onclick="exportarCSVMinistros()" class="no-print px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+                        <span class="text-xs font-bold bg-prpt-amber-light text-prpt-amber-hover border border-prpt-amber/40 px-3 py-1 rounded-full" id="badgeConsolidadoMinistrosQtd">0 relatórios computados</span>
+                        <button type="button" onclick="exportarCSVMinistros()" class="no-print px-3 py-1.5 bg-prpt-amber hover:bg-prpt-amber-hover text-white rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
                             <i data-lucide="download" class="w-3.5 h-3.5"></i>
                             <span>CSV Ministros</span>
                         </button>
@@ -319,37 +339,38 @@
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="gridConsolidadoMinistros"></div>
             </div>
         </section>
+
         <!-- ================= ABA 4: USUÁRIOS & PERMISSÕES ================= -->
         <section id="aba-usuarios" class="aba-panel hidden space-y-6">
             <!-- Form Novo Usuário -->
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                <h2 class="text-lg font-bold text-slate-900 mb-1">Cadastrar Nova Conta no Sistema</h2>
-                <p class="text-xs text-slate-500 mb-4">Crie acessos diretos para igrejas locais, ministros ou membros da Mesa Administrativa.</p>
+            <div class="bg-white rounded-xl shadow-sm border border-prpt-sage/30 border-t-4 border-t-prpt-pine p-6">
+                <h2 class="font-display text-lg font-bold text-prpt-forest mb-1">Cadastrar Nova Conta no Sistema</h2>
+                <p class="text-xs text-prpt-ink/70 mb-4">Crie acessos diretos para igrejas locais, ministros ou membros da Mesa Administrativa.</p>
 
                 <form id="formNovoUsuario" onsubmit="criarNovoUsuario(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nome da Igreja ou Ministro *</label>
-                        <input type="text" id="novoNome" required placeholder="Ex: IPB Central / Rev. João" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-church-600">
+                        <label class="block text-xs font-semibold text-prpt-forest mb-1">Nome da Igreja ou Ministro *</label>
+                        <input type="text" id="novoNome" required placeholder="Ex: IPB Central / Rev. João" class="w-full px-3 py-2 text-sm border border-prpt-sage/45 rounded-lg focus:outline-none focus:ring-2 focus:ring-prpt-amber/50 focus:border-prpt-amber bg-prpt-canvas/40">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail de Acesso *</label>
-                        <input type="email" id="novoEmail" required placeholder="secretaria@igreja.org.br" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-church-600">
+                        <label class="block text-xs font-semibold text-prpt-forest mb-1">E-mail de Acesso *</label>
+                        <input type="email" id="novoEmail" required placeholder="secretaria@igreja.org.br" class="w-full px-3 py-2 text-sm border border-prpt-sage/45 rounded-lg focus:outline-none focus:ring-2 focus:ring-prpt-amber/50 focus:border-prpt-amber bg-prpt-canvas/40">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Senha Inicial *</label>
-                        <input type="password" id="novoSenha" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-church-600">
+                        <label class="block text-xs font-semibold text-prpt-forest mb-1">Senha Inicial *</label>
+                        <input type="password" id="novoSenha" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full px-3 py-2 text-sm border border-prpt-sage/45 rounded-lg focus:outline-none focus:ring-2 focus:ring-prpt-amber/50 focus:border-prpt-amber bg-prpt-canvas/40">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Perfil de Acesso *</label>
-                        <select id="novoRole" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-church-600 bg-white">
+                        <label class="block text-xs font-semibold text-prpt-forest mb-1">Perfil de Acesso *</label>
+                        <select id="novoRole" class="w-full px-3 py-2 text-sm border border-prpt-sage/45 rounded-lg focus:outline-none focus:ring-2 focus:ring-prpt-amber/50 focus:border-prpt-amber bg-white">
                             <option value="IGREJA">IGREJA (Estatístico + Conselho)</option>
                             <option value="MINISTRO">MINISTRO (Rel. Individual)</option>
                             <option value="ADMIN">ADMIN (Secretaria Executiva)</option>
                         </select>
                     </div>
                     <div>
-                        <button type="submit" class="w-full py-2 px-4 bg-church-700 hover:bg-church-800 text-white font-semibold text-sm rounded-lg transition flex items-center justify-center gap-1.5">
-                            <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        <button type="submit" class="w-full py-2 px-4 bg-prpt-forest hover:bg-prpt-pine text-white font-semibold text-sm rounded-lg transition flex items-center justify-center gap-1.5 shadow-sm">
+                            <i data-lucide="user-plus" class="w-4 h-4 text-prpt-amber"></i>
                             <span>Criar Conta</span>
                         </button>
                     </div>
@@ -357,17 +378,17 @@
             </div>
 
             <!-- Tabela de Usuários -->
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+            <div class="bg-white rounded-xl shadow-sm border border-prpt-sage/30 overflow-hidden">
+                <div class="p-5 border-b border-prpt-sage/25 flex items-center justify-between">
                     <div>
-                        <h3 class="text-base font-bold text-slate-900">Contas Cadastradas</h3>
-                        <p class="text-xs text-slate-500">Altere o nível de permissão ou remova contas duplicadas.</p>
+                        <h3 class="font-display text-base font-bold text-prpt-forest">Contas Cadastradas</h3>
+                        <p class="text-xs text-prpt-ink/70">Altere o nível de permissão ou remova contas duplicadas.</p>
                     </div>
                 </div>
                 <div class="table-responsive">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase">
+                            <tr class="bg-prpt-sage-light/70 border-b border-prpt-sage/30 text-xs font-bold text-prpt-forest uppercase tracking-wider">
                                 <th class="py-3 px-4">Nome / Igreja</th>
                                 <th class="py-3 px-4">E-mail</th>
                                 <th class="py-3 px-4">Perfil Atual</th>
@@ -375,7 +396,7 @@
                                 <th class="py-3 px-4 text-center">Remover</th>
                             </tr>
                         </thead>
-                        <tbody id="tbodyUsuarios" class="divide-y divide-slate-200 text-sm"></tbody>
+                        <tbody id="tbodyUsuarios" class="divide-y divide-prpt-sage/20 text-sm"></tbody>
                     </table>
                 </div>
             </div>
@@ -384,24 +405,24 @@
     </main>
 
     <!-- Modal de Visualização Detalhada do Relatório -->
-    <div id="detalheModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="px-6 py-4 bg-church-900 text-white flex items-center justify-between">
+    <div id="detalheModal" class="hidden fixed inset-0 bg-prpt-forest/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-prpt-sage/40 overflow-hidden">
+            <div class="px-6 py-4 bg-prpt-forest text-white flex items-center justify-between border-b-2 border-prpt-amber">
                 <div>
-                    <h3 id="detalheTitulo" class="text-lg font-bold">Detalhes do Relatório</h3>
-                    <p id="detalheSubtitulo" class="text-xs text-emerald-200">Presbitério de Ribeirão Preto</p>
+                    <h3 id="detalheTitulo" class="font-display text-lg font-bold">Detalhes do Relatório</h3>
+                    <p id="detalheSubtitulo" class="text-xs text-prpt-sage">Presbitério de Ribeirão Preto</p>
                 </div>
-                <button type="button" onclick="fecharDetalheModal()" class="p-1.5 rounded-lg hover:bg-church-800 text-emerald-200 hover:text-white transition">
+                <button type="button" onclick="fecharDetalheModal()" class="p-1.5 rounded-lg hover:bg-prpt-pine text-prpt-sage hover:text-white transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <div id="detalheConteudo" class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700"></div>
-            <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
-                <button type="button" onclick="imprimirDetalhe()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-semibold flex items-center gap-1.5">
+            <div id="detalheConteudo" class="p-6 overflow-y-auto space-y-5 text-sm text-prpt-ink"></div>
+            <div class="px-6 py-3 bg-prpt-canvas border-t border-prpt-sage/25 flex justify-end gap-2">
+                <button type="button" onclick="imprimirDetalhe()" class="px-4 py-2 bg-prpt-amber hover:bg-prpt-amber-hover text-white rounded-lg text-sm font-semibold flex items-center gap-1.5 shadow-sm">
                     <i data-lucide="printer" class="w-4 h-4"></i>
                     <span>Imprimir Ficha</span>
                 </button>
-                <button type="button" onclick="fecharDetalheModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg text-sm font-semibold">
+                <button type="button" onclick="fecharDetalheModal()" class="px-4 py-2 bg-prpt-sage-light hover:bg-prpt-sage/30 text-prpt-forest rounded-lg text-sm font-semibold">
                     Fechar
                 </button>
             </div>
@@ -409,14 +430,14 @@
     </div>
 
     <!-- Modal de Acesso Negado (Perfil Não Administrativo) -->
-    <div id="acessoNegadoModal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 text-center">
-            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4">
+    <div id="acessoNegadoModal" class="hidden fixed inset-0 bg-prpt-forest/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-prpt-sage/40 text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center mx-auto mb-4">
                 <i data-lucide="shield-alert" class="w-6 h-6"></i>
             </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-2">Acesso Restrito</h3>
-            <p class="text-sm text-slate-600 mb-6">Seu perfil não é administrativo ou seus dados de login estão incorretos.</p>
-            <button type="button" onclick="window.location.href = './index.html'" class="w-full py-2.5 px-4 bg-church-700 hover:bg-church-800 text-white font-semibold rounded-lg text-sm transition">
+            <h3 class="font-display text-lg font-bold text-prpt-forest mb-2">Acesso Restrito</h3>
+            <p class="text-sm text-prpt-ink/75 mb-6">Seu perfil não é administrativo ou seus dados de login estão incorretos.</p>
+            <button type="button" onclick="window.location.href = './index.html'" class="w-full py-2.5 px-4 bg-prpt-forest hover:bg-prpt-pine text-white font-semibold rounded-lg text-sm transition">
                 OK
             </button>
         </div>
@@ -490,7 +511,7 @@
             banner.className = 'mb-6 p-4 rounded-xl border text-sm flex items-center justify-between ' +
                 (tipo === 'erro'
                     ? 'bg-rose-50 border-rose-200 text-rose-800'
-                    : 'bg-emerald-50 border-emerald-200 text-emerald-800');
+                    : 'bg-prpt-sage-light border-prpt-sage text-prpt-forest');
             banner.innerHTML = `<span>${msg}</span><button type="button" onclick="this.parentElement.classList.add('hidden')" class="font-bold ml-4">&times;</button>`;
             banner.classList.remove('hidden');
         }
@@ -528,6 +549,7 @@
                 mostrarBanner('erro', 'Falha de conexão com o servidor. Verifique se o Render está ativo.');
             }
         }
+
         function atualizarKPIs() {
             const usuarios = dadosPainel.usuarios || [];
             const igrejas = usuarios.filter(u => u.role === 'IGREJA');
@@ -576,9 +598,9 @@
             ['igrejas', 'ministros', 'consolidado', 'usuarios'].forEach(nome => {
                 const btn = document.getElementById(`btn-tab-${nome}`);
                 if (nome === aba) {
-                    btn.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-church-50 text-church-800 border border-church-200 flex items-center gap-2 transition';
+                    btn.className = 'px-4 py-2 rounded-lg text-sm font-display font-bold bg-prpt-amber-light text-prpt-forest border border-prpt-amber/60 flex items-center gap-2 transition';
                 } else {
-                    btn.className = 'px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 flex items-center gap-2 transition';
+                    btn.className = 'px-4 py-2 rounded-lg text-sm font-medium text-prpt-ink/75 hover:bg-prpt-canvas flex items-center gap-2 transition';
                 }
             });
             lucide.createIcons();
@@ -594,7 +616,7 @@
             );
 
             if (igrejas.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400">Nenhuma igreja encontrada.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-prpt-ink/50">Nenhuma igreja encontrada.</td></tr>';
                 return;
             }
 
@@ -606,29 +628,29 @@
                 const receita = temEst ? formatBRL(parseBRL(relEst.financeiroPassado?.b4_tot_rec)) : '—';
 
                 const badgeEst = temEst
-                    ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Enviado</span>'
-                    : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">Pendente</span>';
+                    ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-prpt-sage-light text-prpt-forest border border-prpt-sage/40">Enviado</span>'
+                    : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-prpt-amber-light text-prpt-amber-hover border border-prpt-amber/35">Pendente</span>';
 
                 const badgeCon = temCon
-                    ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Enviado</span>'
-                    : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">Pendente</span>';
+                    ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-prpt-sage-light text-prpt-forest border border-prpt-sage/40">Enviado</span>'
+                    : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-prpt-amber-light text-prpt-amber-hover border border-prpt-amber/35">Pendente</span>';
 
                 return `
-                    <tr class="hover:bg-slate-50 transition">
+                    <tr class="hover:bg-prpt-canvas/80 transition">
                         <td class="py-3 px-4">
-                            <div class="font-semibold text-slate-900">${ig.nomeIgreja}</div>
-                            <div class="text-xs text-slate-500">${ig.email}</div>
+                            <div class="font-semibold text-prpt-forest">${ig.nomeIgreja}</div>
+                            <div class="text-xs text-prpt-ink/60">${ig.email}</div>
                         </td>
                         <td class="py-3 px-4 text-center">${badgeEst}</td>
                         <td class="py-3 px-4 text-center">${badgeCon}</td>
-                        <td class="py-3 px-4 text-center font-semibold text-slate-800">${comungantes}</td>
-                        <td class="py-3 px-4 text-right font-medium text-slate-800">${receita}</td>
+                        <td class="py-3 px-4 text-center font-semibold text-prpt-ink">${comungantes}</td>
+                        <td class="py-3 px-4 text-right font-medium text-prpt-ink">${receita}</td>
                         <td class="py-3 px-4 text-center no-print">
                             <div class="flex items-center justify-center gap-1.5">
-                                <button type="button" ${!temEst ? 'disabled' : ''} onclick="verDetalheEstatistico('${ig.id}')" class="px-2.5 py-1 text-xs font-semibold rounded border ${temEst ? 'border-church-600 text-church-700 hover:bg-church-50' : 'border-slate-200 text-slate-300 cursor-not-allowed'}">
+                                <button type="button" ${!temEst ? 'disabled' : ''} onclick="verDetalheEstatistico('${ig.id}')" class="px-2.5 py-1 text-xs font-semibold rounded border ${temEst ? 'border-prpt-forest text-prpt-forest hover:bg-prpt-sage-light' : 'border-prpt-sage/25 text-prpt-ink/30 cursor-not-allowed'}">
                                     Estatístico
                                 </button>
-                                <button type="button" ${!temCon ? 'disabled' : ''} onclick="verDetalheConselho('${ig.id}')" class="px-2.5 py-1 text-xs font-semibold rounded border ${temCon ? 'border-sky-600 text-sky-700 hover:bg-sky-50' : 'border-slate-200 text-slate-300 cursor-not-allowed'}">
+                                <button type="button" ${!temCon ? 'disabled' : ''} onclick="verDetalheConselho('${ig.id}')" class="px-2.5 py-1 text-xs font-semibold rounded border ${temCon ? 'border-prpt-amber text-prpt-amber-hover hover:bg-prpt-amber-light' : 'border-prpt-sage/25 text-prpt-ink/30 cursor-not-allowed'}">
                                     Conselho
                                 </button>
                             </div>
@@ -657,7 +679,7 @@
             );
 
             if (filtrados.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-slate-400">Nenhum relatório de ministro encontrado para este ano.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-prpt-ink/50">Nenhum relatório de ministro encontrado para este ano.</td></tr>';
                 return;
             }
 
@@ -666,16 +688,16 @@
                 const dataFmt = rm.atualizadoEm ? new Date(rm.atualizadoEm).toLocaleDateString('pt-BR') : '—';
 
                 return `
-                    <tr class="hover:bg-slate-50 transition">
-                        <td class="py-3 px-4 font-semibold text-slate-900">${rm.nomeMinistro}</td>
+                    <tr class="hover:bg-prpt-canvas/80 transition">
+                        <td class="py-3 px-4 font-semibold text-prpt-forest">${rm.nomeMinistro}</td>
                         <td class="py-3 px-4">
-                            <div class="text-slate-800">${rm.contaNome}</div>
-                            <div class="text-xs text-slate-500">${rm.contaEmail}</div>
+                            <div class="text-prpt-ink">${rm.contaNome}</div>
+                            <div class="text-xs text-prpt-ink/60">${rm.contaEmail}</div>
                         </td>
-                        <td class="py-3 px-4 text-slate-700">${campo}</td>
-                        <td class="py-3 px-4 text-center text-xs text-slate-500">${dataFmt}</td>
+                        <td class="py-3 px-4 text-prpt-ink/80">${campo}</td>
+                        <td class="py-3 px-4 text-center text-xs text-prpt-ink/60">${dataFmt}</td>
                         <td class="py-3 px-4 text-center no-print">
-                            <button type="button" onclick="verDetalheMinistro('${rm.id}')" class="px-3 py-1 text-xs font-semibold rounded border border-church-600 text-church-700 hover:bg-church-50">
+                            <button type="button" onclick="verDetalheMinistro('${rm.id}')" class="px-3 py-1 text-xs font-semibold rounded border border-prpt-amber text-prpt-amber-hover hover:bg-prpt-amber-light transition">
                                 Visualizar Ficha
                             </button>
                         </td>
@@ -713,8 +735,8 @@
 
             document.getElementById('listaConsolidadoEstrutura').innerHTML = estruturaItens.map(([label, val]) => `
                 <div class="py-2 flex justify-between">
-                    <dt class="text-slate-600">${label}</dt>
-                    <dd class="font-bold text-slate-900">${val.toLocaleString('pt-BR')}</dd>
+                    <dt class="text-prpt-ink/75">${label}</dt>
+                    <dd class="font-bold text-prpt-forest">${val.toLocaleString('pt-BR')}</dd>
                 </div>
             `).join('');
 
@@ -742,8 +764,8 @@
             ];
 
             document.getElementById('listaConsolidadoMembros').innerHTML = membrosItens.map(([label, val], idx) => `
-                <div class="py-2 flex justify-between ${idx === 3 || idx === 8 || idx === 9 ? 'bg-emerald-50/70 px-2 rounded font-bold text-emerald-950' : ''}">
-                    <dt class="text-slate-700">${label}</dt>
+                <div class="py-2 flex justify-between ${idx === 3 || idx === 8 || idx === 9 ? 'bg-prpt-sage-light px-2 rounded font-bold text-prpt-forest' : ''}">
+                    <dt class="text-prpt-ink">${label}</dt>
                     <dd class="font-bold">${val.toLocaleString('pt-BR')}</dd>
                 </div>
             `).join('');
@@ -765,10 +787,10 @@
             document.getElementById('tbodyConsolidadoReceitas').innerHTML = rubricasRec.map(([label, suf], idx) => {
                 const v4 = sumMoney('financeiroPassado', `b4_${suf}`);
                 const v5 = sumMoney('financeiroFuturo', `b5_${suf}`);
-                const destaque = idx >= 9 ? 'font-bold bg-emerald-50/70 text-emerald-950' : '';
+                const destaque = idx >= 9 ? 'font-bold bg-prpt-sage-light text-prpt-forest' : '';
                 return `
                     <tr class="${destaque}">
-                        <td class="py-2 px-1 text-slate-700">${label}</td>
+                        <td class="py-2 px-1 text-prpt-ink">${label}</td>
                         <td class="py-2 px-1 text-right">${formatBRL(v4)}</td>
                         <td class="py-2 px-1 text-right">${formatBRL(v5)}</td>
                     </tr>
@@ -792,18 +814,19 @@
             document.getElementById('tbodyConsolidadoDespesas').innerHTML = rubricasDesp.map(([label, suf], idx) => {
                 const v4 = sumMoney('financeiroPassado', `b4_${suf}`);
                 const v5 = sumMoney('financeiroFuturo', `b5_${suf}`);
-                const destaque = idx === 10 ? 'font-bold bg-rose-50/70 text-rose-950' : '';
+                const destaque = idx === 10 ? 'font-bold bg-rose-50 text-rose-950' : '';
                 return `
                     <tr class="${destaque}">
-                        <td class="py-2 px-1 text-slate-700">${label}</td>
+                        <td class="py-2 px-1 text-prpt-ink">${label}</td>
                         <td class="py-2 px-1 text-right">${formatBRL(v4)}</td>
                         <td class="py-2 px-1 text-right">${formatBRL(v5)}</td>
                     </tr>
                 `;
             }).join('');
         }
-// ==================== CONSOLIDADO DOS MINISTROS ====================
-function formatarNomeCampoLegivel(chave) {
+
+        // ==================== CONSOLIDADO DOS MINISTROS ====================
+        function formatarNomeCampoLegivel(chave) {
             return chave
                 .replace(/^(lid_|nut_|ass_|prot_|id_|out_)/, '')
                 .replace(/_/g, ' ')
@@ -830,7 +853,6 @@ function formatarNomeCampoLegivel(chave) {
                     lista.push({ ...rm, contaNome: u.nomeIgreja, contaEmail: u.email });
                 });
             });
-            console.log('Relatórios de Ministros carregados para consolidação:', lista);
             return lista;
         }
 
@@ -842,10 +864,10 @@ function formatarNomeCampoLegivel(chave) {
             const resumoContainer = document.getElementById('resumoDesignacaoMinistros');
             const gridContainer = document.getElementById('gridConsolidadoMinistros');
             if (!resumoContainer || !gridContainer) return;
-        
+
             if (relatorios.length === 0) {
                 resumoContainer.innerHTML = '';
-                gridContainer.innerHTML = '<p class="text-sm text-slate-400 italic col-span-2">Nenhum relatório ministerial enviado para este exercício ainda.</p>';
+                gridContainer.innerHTML = '<p class="text-sm text-prpt-ink/50 italic col-span-2">Nenhum relatório ministerial enviado para este exercício ainda.</p>';
                 return;
             }
 
@@ -858,17 +880,17 @@ function formatarNomeCampoLegivel(chave) {
             });
 
             resumoContainer.innerHTML = Object.entries(contagemDesignacao).map(([tipo, qtd]) => `
-                <div class="p-3 rounded-lg bg-amber-50/60 border border-amber-200/80">
-                    <div class="text-xs text-amber-900 font-medium truncate" title="${tipo}">${tipo}</div>
-                    <div class="text-xl font-bold text-amber-950 mt-0.5">${qtd}</div>
+                <div class="p-3 rounded-lg bg-prpt-amber-light border border-prpt-amber/40">
+                    <div class="text-xs text-prpt-amber-hover font-semibold truncate" title="${tipo}">${tipo}</div>
+                    <div class="font-display text-xl font-extrabold text-prpt-forest mt-0.5">${qtd}</div>
                 </div>
             `).join('');
 
             const blocos = [
-                { key: 'liderancaPastoral', titulo: '1. Liderança Pastoral', cor: 'text-church-800' },
-                { key: 'nutricaoEspiritual', titulo: '2. Nutrição Espiritual (Pregações, Estudos & Sacramentos)', cor: 'text-emerald-800' },
-                { key: 'assistenciaPastoral', titulo: '3. Assistência Pastoral (Visitação, Aconselhamento & Ofícios)', cor: 'text-sky-800' },
-                { key: 'protecaoPastoral', titulo: '4. Proteção Pastoral & Disciplina', cor: 'text-amber-800' }
+                { key: 'liderancaPastoral', titulo: '1. Liderança Pastoral', cor: 'text-prpt-forest' },
+                { key: 'nutricaoEspiritual', titulo: '2. Nutrição Espiritual (Pregações, Estudos & Sacramentos)', cor: 'text-prpt-pine' },
+                { key: 'assistenciaPastoral', titulo: '3. Assistência Pastoral (Visitação, Aconselhamento & Ofícios)', cor: 'text-prpt-forest' },
+                { key: 'protecaoPastoral', titulo: '4. Proteção Pastoral & Disciplina', cor: 'text-prpt-amber-hover' }
             ];
 
             // Campos textuais que nunca devem ser somados como número
@@ -889,7 +911,7 @@ function formatarNomeCampoLegivel(chave) {
 
                         const strVal = String(valor).trim();
 
-                        // 1. Verifica número puro ou número acompanhado de unidade (ex: "12" ou "12 vezes")
+                        // 1. Verifica número puro
                         const matchNum = strVal.match(/^-?\d+([.,]\d+)?$/);
                         if (typeof valor === 'number' || matchNum) {
                             if (!ordemChaves.includes(chave)) ordemChaves.push(chave);
@@ -916,15 +938,15 @@ function formatarNomeCampoLegivel(chave) {
                     if (chave in somas) {
                         return `
                             <div class="py-2 flex justify-between items-center gap-3">
-                                <dt class="text-slate-600">${label}</dt>
-                                <dd class="font-bold text-slate-900">${somas[chave].toLocaleString('pt-BR')}</dd>
+                                <dt class="text-prpt-ink/75">${label}</dt>
+                                <dd class="font-bold text-prpt-forest">${somas[chave].toLocaleString('pt-BR')}</dd>
                             </div>
                         `;
                     }
                     return `
                         <div class="py-2 flex justify-between items-center gap-3">
-                            <dt class="text-slate-600">${label}</dt>
-                            <dd class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">
+                            <dt class="text-prpt-ink/75">${label}</dt>
+                            <dd class="text-xs font-semibold px-2 py-0.5 rounded bg-prpt-sage-light text-prpt-forest border border-prpt-sage/40">
                                 ${contagemSim[chave]} de ${relatorios.length} (Sim)
                             </dd>
                         </div>
@@ -932,15 +954,16 @@ function formatarNomeCampoLegivel(chave) {
                 }).join('');
 
                 return `
-                    <div class="border border-slate-200 rounded-lg p-4 bg-slate-50/50">
-                        <h3 class="text-sm font-bold ${bloco.cor} uppercase tracking-wider mb-3">${bloco.titulo}</h3>
-                        <dl class="divide-y divide-slate-200 text-sm">
-                            ${linhasHtml || '<p class="text-xs text-slate-400 italic py-2">Sem indicadores quantitativos registrados neste bloco.</p>'}
+                    <div class="border border-prpt-sage/30 rounded-lg p-4 bg-prpt-canvas/70">
+                        <h3 class="font-display text-sm font-bold ${bloco.cor} uppercase tracking-wider mb-3">${bloco.titulo}</h3>
+                        <dl class="divide-y divide-prpt-sage/20 text-sm">
+                            ${linhasHtml || '<p class="text-xs text-prpt-ink/50 italic py-2">Sem indicadores quantitativos registrados neste bloco.</p>'}
                         </dl>
                     </div>
                 `;
             }).join('');
         }
+
         function exportarCSVMinistros() {
             const relatorios = obterTodosRelatoriosMinistros();
             if (relatorios.length === 0) {
@@ -948,7 +971,6 @@ function formatarNomeCampoLegivel(chave) {
                 return;
             }
 
-            // Coleta todas as colunas dinamicamente de todos os blocos
             const colunas = new Set();
             const blocosKeys = ['identificacaoCampo', 'liderancaPastoral', 'nutricaoEspiritual', 'assistenciaPastoral', 'protecaoPastoral', 'outrasInformacoes'];
 
@@ -988,6 +1010,7 @@ function formatarNomeCampoLegivel(chave) {
             link.click();
             URL.revokeObjectURL(url);
         }
+
         // ==================== GESTÃO DE USUÁRIOS ====================
         function renderizarTabelaUsuarios() {
             const tbody = document.getElementById('tbodyUsuarios');
@@ -995,25 +1018,25 @@ function formatarNomeCampoLegivel(chave) {
 
             tbody.innerHTML = usuarios.map(u => {
                 const badgeColor = u.role === 'ADMIN'
-                    ? 'bg-purple-100 text-purple-800'
-                    : (u.role === 'MINISTRO' ? 'bg-sky-100 text-sky-800' : 'bg-emerald-100 text-emerald-800');
+                    ? 'bg-prpt-forest text-white'
+                    : (u.role === 'MINISTRO' ? 'bg-prpt-amber-light text-prpt-amber-hover border border-prpt-amber/40' : 'bg-prpt-sage-light text-prpt-forest border border-prpt-sage/40');
 
                 return `
-                    <tr class="hover:bg-slate-50">
-                        <td class="py-3 px-4 font-semibold text-slate-900">${u.nomeIgreja}</td>
-                        <td class="py-3 px-4 text-slate-600">${u.email}</td>
+                    <tr class="hover:bg-prpt-canvas/80">
+                        <td class="py-3 px-4 font-semibold text-prpt-forest">${u.nomeIgreja}</td>
+                        <td class="py-3 px-4 text-prpt-ink/75">${u.email}</td>
                         <td class="py-3 px-4">
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeColor}">${u.role}</span>
                         </td>
                         <td class="py-3 px-4 text-center">
-                            <select onchange="alterarRoleUsuario('${u.id}', this.value)" class="px-2 py-1 text-xs border border-slate-300 rounded bg-white">
+                            <select onchange="alterarRoleUsuario('${u.id}', this.value)" class="px-2 py-1 text-xs border border-prpt-sage/45 rounded bg-white">
                                 <option value="IGREJA" ${u.role === 'IGREJA' ? 'selected' : ''}>IGREJA</option>
                                 <option value="MINISTRO" ${u.role === 'MINISTRO' ? 'selected' : ''}>MINISTRO</option>
                                 <option value="ADMIN" ${u.role === 'ADMIN' ? 'selected' : ''}>ADMIN</option>
                             </select>
                         </td>
                         <td class="py-3 px-4 text-center">
-                            <button type="button" onclick="excluirUsuario('${u.id}', '${u.nomeIgreja.replace(/'/g, "\\'")}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg transition" title="Excluir conta">
+                            <button type="button" onclick="excluirUsuario('${u.id}', '${u.nomeIgreja.replace(/'/g, "\\'")}')" class="p-1.5 text-rose-700 hover:bg-rose-50 rounded-lg transition" title="Excluir conta">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
                         </td>
@@ -1098,16 +1121,16 @@ function formatarNomeCampoLegivel(chave) {
 
         // ==================== MODAIS DE DETALHES ====================
         function formatarObjetoChaveValor(obj) {
-            if (!obj || typeof obj !== 'object') return '<p class="text-slate-400 italic">Sem dados preenchidos.</p>';
+            if (!obj || typeof obj !== 'object') return '<p class="text-prpt-ink/50 italic">Sem dados preenchidos.</p>';
             const entries = Object.entries(obj).filter(([_, v]) => v !== '' && v !== null && v !== undefined);
-            if (entries.length === 0) return '<p class="text-slate-400 italic">Sem dados preenchidos.</p>';
+            if (entries.length === 0) return '<p class="text-prpt-ink/50 italic">Sem dados preenchidos.</p>';
 
             return `
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     ${entries.map(([k, v]) => `
-                        <div class="p-2 bg-slate-50 rounded border border-slate-200 flex justify-between gap-2">
-                            <span class="text-xs font-medium text-slate-500 break-all">${k}</span>
-                            <span class="text-xs font-bold text-slate-900 text-right">${v}</span>
+                        <div class="p-2 bg-prpt-canvas rounded border border-prpt-sage/30 flex justify-between gap-2">
+                            <span class="text-xs font-medium text-prpt-ink/70 break-all">${k}</span>
+                            <span class="text-xs font-bold text-prpt-forest text-right">${v}</span>
                         </div>
                     `).join('')}
                 </div>
@@ -1123,12 +1146,12 @@ function formatarNomeCampoLegivel(chave) {
             document.getElementById('detalheSubtitulo').innerText = `Exercício ${dadosPainel.ano} • Atualizado em ${new Date(r.atualizadoEm).toLocaleString('pt-BR')}`;
 
             document.getElementById('detalheConteudo').innerHTML = `
-                <div><h4 class="font-bold text-church-800 mb-2">Bloco I — Estrutura</h4>${formatarObjetoChaveValor(r.estruturaDados)}</div>
-                <div><h4 class="font-bold text-church-800 mb-2">Bloco II — Departamentos</h4>${formatarObjetoChaveValor(r.departamentos)}</div>
-                <div><h4 class="font-bold text-church-800 mb-2">Bloco III — Rol de Membros</h4>${formatarObjetoChaveValor(r.rolMembros)}</div>
-                <div><h4 class="font-bold text-emerald-800 mb-2">Bloco IV — Finanças (Ano Anterior)</h4>${formatarObjetoChaveValor(r.financeiroPassado)}</div>
-                <div><h4 class="font-bold text-sky-800 mb-2">Bloco V — Orçamento (Ano Seguinte)</h4>${formatarObjetoChaveValor(r.financeiroFuturo)}</div>
-                <div><h4 class="font-bold text-slate-800 mb-2">Bloco VI — Informações Finais</h4>${formatarObjetoChaveValor(r.informacoesFinais)}</div>
+                <div><h4 class="font-display font-bold text-prpt-forest mb-2">Bloco I — Estrutura</h4>${formatarObjetoChaveValor(r.estruturaDados)}</div>
+                <div><h4 class="font-display font-bold text-prpt-forest mb-2">Bloco II — Departamentos</h4>${formatarObjetoChaveValor(r.departamentos)}</div>
+                <div><h4 class="font-display font-bold text-prpt-forest mb-2">Bloco III — Rol de Membros</h4>${formatarObjetoChaveValor(r.rolMembros)}</div>
+                <div><h4 class="font-display font-bold text-prpt-pine mb-2">Bloco IV — Finanças (Ano Anterior)</h4>${formatarObjetoChaveValor(r.financeiroPassado)}</div>
+                <div><h4 class="font-display font-bold text-prpt-amber-hover mb-2">Bloco V — Orçamento (Ano Seguinte)</h4>${formatarObjetoChaveValor(r.financeiroFuturo)}</div>
+                <div><h4 class="font-display font-bold text-prpt-ink mb-2">Bloco VI — Informações Finais</h4>${formatarObjetoChaveValor(r.informacoesFinais)}</div>
             `;
             document.getElementById('detalheModal').classList.remove('hidden');
         }
@@ -1142,12 +1165,12 @@ function formatarNomeCampoLegivel(chave) {
             document.getElementById('detalheSubtitulo').innerText = `Exercício ${dadosPainel.ano}`;
 
             document.getElementById('detalheConteudo').innerHTML = `
-                <div><h4 class="font-bold text-church-800 mb-2">1. Identificação</h4>${formatarObjetoChaveValor(r.identificacao)}</div>
-                <div><h4 class="font-bold text-church-800 mb-2">2. Organização</h4>${formatarObjetoChaveValor(r.organizacao)}</div>
-                <div><h4 class="font-bold text-church-800 mb-2">3. Supervisão Espiritual</h4>${formatarObjetoChaveValor(r.supervisaoEspiritual)}</div>
-                <div><h4 class="font-bold text-church-800 mb-2">4. Supervisão Administrativa</h4>${formatarObjetoChaveValor(r.supervisaoAdmin)}</div>
-                <div><h4 class="font-bold text-church-800 mb-2">5. Planejamento & Patrimônio</h4>${formatarObjetoChaveValor(r.planejamentoPatrimonio)}</div>
-                <div><h4 class="font-bold text-slate-800 mb-2">6. Informações Finais</h4>${formatarObjetoChaveValor(r.informacoesFinais)}</div>
+                <div><h4 class="font-display font-bold text-prpt-forest mb-2">1. Identificação</h4>${formatarObjetoChaveValor(r.identificacao)}</div>
+                <div><h4 class="font-display font-bold text-prpt-forest mb-2">2. Organização</h4>${formatarObjetoChaveValor(r.organizacao)}</div>
+                <div><h4 class="font-display font-bold text-prpt-pine mb-2">3. Supervisão Espiritual</h4>${formatarObjetoChaveValor(r.supervisaoEspiritual)}</div>
+                <div><h4 class="font-display font-bold text-prpt-pine mb-2">4. Supervisão Administrativa</h4>${formatarObjetoChaveValor(r.supervisaoAdmin)}</div>
+                <div><h4 class="font-display font-bold text-prpt-amber-hover mb-2">5. Planejamento & Patrimônio</h4>${formatarObjetoChaveValor(r.planejamentoPatrimonio)}</div>
+                <div><h4 class="font-display font-bold text-prpt-ink mb-2">6. Informações Finais</h4>${formatarObjetoChaveValor(r.informacoesFinais)}</div>
             `;
             document.getElementById('detalheModal').classList.remove('hidden');
         }
@@ -1164,12 +1187,12 @@ function formatarNomeCampoLegivel(chave) {
             document.getElementById('detalheSubtitulo').innerText = `Exercício ${dadosPainel.ano} • Conta: ${encontrado.contaNome}`;
 
             document.getElementById('detalheConteudo').innerHTML = `
-                <div><h4 class="font-bold text-church-800 mb-2">1. Identificação e Campo</h4>${formatarObjetoChaveValor(encontrado.identificacaoCampo)}</div>
-                <div><h4 class="font-bold text-church-800 mb-2">2. Liderança Pastoral</h4>${formatarObjetoChaveValor(encontrado.liderancaPastoral)}</div>
-                <div><h4 class="font-bold text-church-800 mb-2">3. Nutrição Espiritual</h4>${formatarObjetoChaveValor(encontrado.nutricaoEspiritual)}</div>
-                <div><h4 class="font-bold text-church-800 mb-2">4. Assistência Pastoral</h4>${formatarObjetoChaveValor(encontrado.assistenciaPastoral)}</div>
-                <div><h4 class="font-bold text-church-800 mb-2">5. Proteção Pastoral</h4>${formatarObjetoChaveValor(encontrado.protecaoPastoral)}</div>
-                <div><h4 class="font-bold text-slate-800 mb-2">6. Outras Informações</h4>${formatarObjetoChaveValor(encontrado.outrasInformacoes)}</div>
+                <div><h4 class="font-display font-bold text-prpt-forest mb-2">1. Identificação e Campo</h4>${formatarObjetoChaveValor(encontrado.identificacaoCampo)}</div>
+                <div><h4 class="font-display font-bold text-prpt-forest mb-2">2. Liderança Pastoral</h4>${formatarObjetoChaveValor(encontrado.liderancaPastoral)}</div>
+                <div><h4 class="font-display font-bold text-prpt-pine mb-2">3. Nutrição Espiritual</h4>${formatarObjetoChaveValor(encontrado.nutricaoEspiritual)}</div>
+                <div><h4 class="font-display font-bold text-prpt-pine mb-2">4. Assistência Pastoral</h4>${formatarObjetoChaveValor(encontrado.assistenciaPastoral)}</div>
+                <div><h4 class="font-display font-bold text-prpt-amber-hover mb-2">5. Proteção Pastoral</h4>${formatarObjetoChaveValor(encontrado.protecaoPastoral)}</div>
+                <div><h4 class="font-display font-bold text-prpt-ink mb-2">6. Outras Informações</h4>${formatarObjetoChaveValor(encontrado.outrasInformacoes)}</div>
             `;
             document.getElementById('detalheModal').classList.remove('hidden');
         }
@@ -1178,7 +1201,7 @@ function formatarNomeCampoLegivel(chave) {
             document.getElementById('detalheModal').classList.add('hidden');
         }
 
-function imprimirDetalhe() {
+        function imprimirDetalhe() {
             const titulo = document.getElementById('detalheTitulo').innerText;
             const sub = document.getElementById('detalheSubtitulo').innerText;
             const conteudo = document.getElementById('detalheConteudo').innerHTML;
@@ -1199,6 +1222,7 @@ function imprimirDetalhe() {
             );
             win.document.close();
         }
+
         // ==================== EXPORTAÇÃO CSV ====================
         function exportarCSV() {
             const igrejas = (dadosPainel.usuarios || []).filter(u => u.role === 'IGREJA');
