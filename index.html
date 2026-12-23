@@ -85,16 +85,6 @@
                     </button>
                 </nav>
 
-                <div class="flex items-center space-x-2.5">
-                    <a href="./login.html?perfil=usuario" class="px-4 py-2 bg-prpt-amber hover:bg-prpt-amber-hover text-white font-semibold rounded-lg text-sm transition flex items-center space-x-1.5 shadow-sm">
-                        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-                        <span>Portal de Relatórios</span>
-                    </a>
-                    <a href="./login.html?perfil=admin" class="px-3.5 py-2 bg-prpt-pine hover:bg-prpt-pine/80 text-white border border-prpt-sage/30 font-medium rounded-lg text-sm transition flex items-center space-x-1.5">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-prpt-amber"></i>
-                        <span class="hidden sm:inline">Administração</span>
-                    </a>
-                </div>
             </div>
         </div>
     </header>
@@ -116,6 +106,16 @@
                 <p class="text-base sm:text-lg text-prpt-sage-light/90 leading-relaxed max-w-2xl">
                     Bem-vindo ao portal oficial do Presbitério de Ribeirão Preto. Espaço dedicado à comunicação institucional, documentação conciliar e coleta integrada dos relatórios anuais das igrejas e ministros.
                 </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <a href="./login.html?perfil=usuario" class="px-6 py-3.5 bg-prpt-amber hover:bg-prpt-amber-hover text-white font-bold rounded-xl text-sm transition flex items-center space-x-2 shadow-lg">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        <span>Acessar como Igreja ou Ministro</span>
+                    </a>
+                    <a href="./login.html?perfil=admin" class="px-6 py-3.5 bg-white/10 hover:bg-white/15 text-white border border-prpt-sage/40 font-semibold rounded-xl text-sm transition flex items-center space-x-2">
+                        <i data-lucide="lock" class="w-4 h-4 text-prpt-amber"></i>
+                        <span>Acesso Administrativo</span>
+                    </a>
+                </div>
             </div>
 
             <!-- Mapa Presbiterial -->
