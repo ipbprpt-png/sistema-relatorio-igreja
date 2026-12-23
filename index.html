@@ -1,56 +1,4 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Presbitério de Ribeirão Preto — IPB (PRPT)</title>
-    <link rel="icon" type="image/png" href="./img/logo-prpt.jpg">
-    <link rel="apple-touch-icon" href="./img/logo-prpt.jpg">    
-    <!-- Fontes Google: Montserrat (Títulos) e Inter (Textos) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Montserrat', 'sans-serif'],
-                    },
-                    colors: {
-                        prpt: {
-                            forest: '#083D2B',       // Verde-Floresta da cruz e texto
-                            pine: '#0E5A40',         // Verde-Mata para hover e degradês
-                            sage: '#7D9F8B',         // Verde-Sálvia da chama superior
-                            'sage-light': '#EBF1ED', // Fundo suave sálvia
-                            amber: '#C98A2B',        // Âmbar/Ocre da chama inferior
-                            'amber-hover': '#B07620',
-                            'amber-light': '#FDF6EA',// Fundo dourado claro
-                            canvas: '#F6F7F5',       // Branco-Gelo de fundo da logo
-                            ink: '#2C3A35',          // Grafite esverdeado para textos
-                        }
-                    }
-                }
-            }
-        };
-    </script>
-    <style>
-        /* Oculta a barra de rolagem padrão mantendo a rolagem suave no carrossel */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
-</head>
-<body class="bg-prpt-canvas text-prpt-ink font-sans flex flex-col min-h-screen">
-
-    <!-- Navbar Institucional -->
+<!-- Navbar Institucional -->
     <header class="bg-prpt-forest text-white shadow-md sticky top-0 z-40 border-b-2 border-prpt-amber">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
@@ -84,50 +32,9 @@
                         <i data-lucide="chevron-down" class="w-4 h-4 text-prpt-amber"></i>
                     </button>
                 </nav>
-
-                <div class="flex items-center space-x-2.5">
-                    <a href="./login.html?perfil=usuario" class="px-4 py-2 bg-prpt-amber hover:bg-prpt-amber-hover text-white font-semibold rounded-lg text-sm transition flex items-center space-x-1.5 shadow-sm">
-                        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-                        <span>Portal de Relatórios</span>
-                    </a>
-                    <a href="./login.html?perfil=admin" class="px-3.5 py-2 bg-prpt-pine hover:bg-prpt-pine/80 text-white border border-prpt-sage/30 font-medium rounded-lg text-sm transition flex items-center space-x-1.5">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-prpt-amber"></i>
-                        <span class="hidden sm:inline">Administração</span>
-                    </a>
-                </div>
             </div>
         </div>
     </header>
-
-    <!-- Hero Section -->
-    <section class="relative bg-gradient-to-br from-prpt-forest via-prpt-forest to-prpt-pine text-white py-16 sm:py-24 border-b border-prpt-sage/20 overflow-hidden">
-        <!-- Detalhe decorativo sutil de fundo -->
-        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#C98A2B 1px, transparent 1px); background-size: 28px 28px;"></div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-7 space-y-6">
-                <div class="inline-flex items-center space-x-2 bg-prpt-amber/15 border border-prpt-amber/40 px-3.5 py-1.5 rounded-full text-xs font-semibold text-prpt-amber-light">
-                    <span class="w-2 h-2 rounded-full bg-prpt-amber"></span>
-                    <span>PRPT • Jurisdição Sínodo Oeste de São Paulo (SOP)</span>
-                </div>
-                <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
-                    Unidade, Ordem e Cooperação para o <span class="text-prpt-amber">Avanço do Evangelho</span>
-                </h1>
-                <p class="text-base sm:text-lg text-prpt-sage-light/90 leading-relaxed max-w-2xl">
-                    Bem-vindo ao portal oficial do Presbitério de Ribeirão Preto. Espaço dedicado à comunicação institucional, documentação conciliar e coleta integrada dos relatórios anuais das igrejas e ministros.
-                </p>
-                <div class="flex flex-wrap gap-3 pt-2">
-                    <a href="./login.html?perfil=usuario" class="px-6 py-3.5 bg-prpt-amber hover:bg-prpt-amber-hover text-white font-bold rounded-xl text-sm transition flex items-center space-x-2 shadow-lg">
-                        <i data-lucide="log-in" class="w-4 h-4"></i>
-                        <span>Acessar como Igreja ou Ministro</span>
-                    </a>
-                    <a href="./login.html?perfil=admin" class="px-6 py-3.5 bg-white/10 hover:bg-white/15 text-white border border-prpt-sage/40 font-semibold rounded-xl text-sm transition flex items-center space-x-2">
-                        <i data-lucide="lock" class="w-4 h-4 text-prpt-amber"></i>
-                        <span>Acesso Administrativo</span>
-                    </a>
-                </div>
-            </div>
-
             <!-- Mapa Presbiterial -->
             <div class="w-full lg:col-span-5 flex items-center justify-center lg:justify-end">
                 <div class="p-2.5 rounded-2xl bg-white/5 border border-prpt-sage/25 shadow-2xl backdrop-blur-sm">
